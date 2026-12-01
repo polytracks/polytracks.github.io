@@ -3,290 +3,531 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>PolyTrack Play - Play 3D Racing Online</title>
-  <meta name="description" content="Play PolyTrack online and experience exciting 3D low-poly racing. Start racing in your browser and explore the game's controls and features.">
+  <title>Play PolyTrack Online - Free 3D Racing Game</title>
 
-  <meta name="theme-color" content="#10131c">
-  <meta property="og:title" content="PolyTrack Play - Online 3D Racing">
-  <meta property="og:description" content="Get ready to race! Play PolyTrack directly in your browser.">
+  <meta name="description" content="Play PolyTrack online and enjoy a fast-paced low-poly racing game. Drive through challenging tracks, master loops and jumps, and improve your racing times.">
+
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1019">
+
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Play PolyTrack Online - Free 3D Racing Game">
+  <meta property="og:description" content="Start playing PolyTrack online. Experience exciting low-poly racing, challenging tracks and high-speed driving.">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
+
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container nav-container">
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
 
-      <a href="#" class="logo">
-        POLY<span>TRACK</span>
-      </a>
+    <a href="#home" class="brand">
+      POLY<span>TRACK</span>
+    </a>
 
-      <nav class="navigation">
-        <a href="#home">Home</a>
-        <a href="#game">Play Game</a>
-        <a href="#about">About</a>
-        <a href="#controls">Controls</a>
-      </nav>
+    <nav class="navigation">
+      <a href="#home">Home</a>
+      <a href="#controls">Controls</a>
+      <a href="#about">About Game</a>
+      <a href="#faq">FAQs</a>
+    </nav>
 
-      <a href="#game" class="nav-button">Play Now</a>
+    <a href="#game" class="header-button">Play Now</a>
 
-    </div>
-  </header>
+  </div>
+</header>
 
-  <main>
+<main id="home">
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-      <div class="container hero-content">
+  <!-- GAME PLAYER: FIRST MAIN SECTION -->
+  <section class="player-section" id="game">
 
-        <div class="hero-text">
-          <span class="tag">3D RACING EXPERIENCE</span>
+    <div class="container">
 
-          <h1>READY TO <span>RACE?</span></h1>
+      <div class="player-topbar">
+        <div>
+          <span class="live-dot"></span>
+          <span>POLYTRACK ONLINE GAME</span>
+        </div>
 
-          <p>
-            Get behind the wheel and experience exciting
-            low-poly racing. Test your driving skills,
-            master every turn and enjoy the ride.
-          </p>
+        <span class="player-label">BROWSER GAMING</span>
+      </div>
 
-          <a href="#game" class="primary-button">
-            PLAY POLYTRACK <span>→</span>
+      <div class="game-container">
+
+        <iframe
+          id="gameFrame"
+          src="https://polytrack-online.github.io/file/"
+          title="Play PolyTrack Online Racing Game"
+          allow="fullscreen; autoplay; gamepad"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+
+        <div class="game-loading" id="gameLoading">
+          <div class="loading-spinner"></div>
+          <p>Loading PolyTrack...</p>
+          <span>If the game does not appear, try reloading it.</span>
+        </div>
+
+      </div>
+
+      <div class="player-toolbar">
+
+        <div class="player-info">
+          <span class="live-dot"></span>
+          <span id="gameStatus">Game player ready</span>
+        </div>
+
+        <div class="player-actions">
+
+          <button id="reloadGame" class="tool-button">
+            ↻ Reload
+          </button>
+
+          <a
+            href="https://polytrack-online.github.io/file/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tool-button">
+            ↗ New Tab
           </a>
 
-          <div class="hero-note">
-            <span class="green-dot"></span>
-            Play directly in your browser
-          </div>
-        </div>
-
-        <div class="hero-image">
-          <img
-            src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85"
-            alt="Sports car ready for a racing experience"
-          >
-        </div>
-
-      </div>
-    </section>
-
-    <!-- GAME SECTION -->
-    <section class="game-section" id="game">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="tag">THE RACING STARTS HERE</span>
-          <h2>Play <span>PolyTrack</span> Online</h2>
-          <p>Enter the game and start your racing experience.</p>
-        </div>
-
-        <div class="game-wrapper" id="gameWrapper">
-
-          <div class="game-placeholder" id="gamePlaceholder">
-            <div class="placeholder-content">
-              <div class="game-icon">▶</div>
-              <h3>Your Game Will Appear Here</h3>
-              <p>Add your PolyTrack embed link in script.js to activate the game.</p>
-            </div>
-          </div>
-
-          <iframe
-            id="gameFrame"
-            title="Play PolyTrack racing game"
-            allow="fullscreen; autoplay; gamepad"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin">
-          </iframe>
-
-        </div>
-
-        <div class="game-actions">
-          <span class="game-status">
-            <span class="green-dot"></span>
-            Browser Game
-          </span>
-
-          <button class="fullscreen-button" id="fullscreenButton">
+          <button id="fullscreenButton" class="tool-button primary-tool">
             ⛶ Fullscreen
           </button>
+
         </div>
 
       </div>
-    </section>
 
-    <!-- FEATURES -->
-    <section class="features-section">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="tag">GAME FEATURES</span>
-          <h2>What Makes <span>PolyTrack</span> Exciting?</h2>
-        </div>
-
-        <div class="feature-grid">
-
-          <article class="feature-card">
-            <div class="feature-icon">🏎️</div>
-            <h3>3D Racing</h3>
-            <p>Enjoy a colorful low-poly racing experience.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">🎮</div>
-            <h3>Driving Controls</h3>
-            <p>Use simple keyboard controls to navigate tracks.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">🏁</div>
-            <h3>Track Challenges</h3>
-            <p>Improve your driving skills and master the tracks.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTROLS -->
-    <section class="controls-section" id="controls">
-      <div class="container controls-container">
+      <!-- MAIN INTRO -->
+      <div class="game-intro">
 
         <div>
-          <span class="tag">GET STARTED</span>
-          <h2>Learn the <span>Game Controls</span></h2>
-          <p>Use the controls supported by the game to drive and navigate.</p>
+          <span class="eyebrow">3D LOW-POLY RACING GAME</span>
+
+          <h1>Play PolyTrack Online</h1>
+
+          <p>
+            Get behind the wheel and experience PolyTrack,
+            an exciting low-poly racing game built around
+            speed, precision and challenging tracks.
+            Race against the clock, navigate loops and jumps,
+            and keep improving your best times.
+          </p>
         </div>
 
-        <div class="controls-list">
-          <div class="control-row">
-            <strong>W / ↑</strong>
-            <span>Accelerate</span>
-          </div>
-
-          <div class="control-row">
-            <strong>S / ↓</strong>
-            <span>Brake / Reverse</span>
-          </div>
-
-          <div class="control-row">
-            <strong>A / ←</strong>
-            <span>Steer Left</span>
-          </div>
-
-          <div class="control-row">
-            <strong>D / →</strong>
-            <span>Steer Right</span>
-          </div>
-
-          <div class="control-row">
-            <strong>R</strong>
-            <span>Reset (if supported)</span>
-          </div>
-        </div>
+        <a href="#controls" class="text-link">
+          Learn Game Controls ↓
+        </a>
 
       </div>
-    </section>
 
-    <!-- ABOUT -->
-    <section class="about-section" id="about">
-      <div class="container about-content">
+    </div>
 
-        <span class="tag">ABOUT THE GAME</span>
+  </section>
 
-        <h2>Discover <span>PolyTrack</span></h2>
 
-        <p>
-          PolyTrack is a low-poly racing game that combines
-          fast-paced driving with creative track designs.
-          Players can enjoy challenging racing environments
-          and work on improving their driving skills.
-        </p>
+  <!-- QUICK FEATURES -->
+  <section class="quick-features">
+    <div class="container feature-grid">
 
-        <p>
-          Get ready to explore the game, learn its controls
-          and enjoy a browser-based racing experience.
-        </p>
-
-        <a href="#game" class="primary-button">START PLAYING →</a>
-
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="tag">COMMON QUESTIONS</span>
-          <h2>Frequently Asked <span>Questions</span></h2>
-        </div>
-
-        <div class="faq-list">
-
-          <details>
-            <summary>What is PolyTrack?</summary>
-            <p>
-              PolyTrack is a low-poly racing game focused on
-              driving challenges and custom racing tracks.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can I play PolyTrack in my browser?</summary>
-            <p>
-              Yes, provided the embedded game is available
-              and supported by your browser.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can I play in fullscreen?</summary>
-            <p>
-              Yes, use the fullscreen button if the embedded
-              game and your browser permit fullscreen access.
-            </p>
-          </details>
-
-          <details>
-            <summary>Does PolyTrack support mobile devices?</summary>
-            <p>
-              Mobile support depends on the game version
-              and its available controls.
-            </p>
-          </details>
-
+      <div class="feature-item">
+        <span class="feature-icon">🏎️</span>
+        <div>
+          <h3>Fast Racing</h3>
+          <p>Challenge your driving skills.</p>
         </div>
       </div>
-    </section>
 
-  </main>
+      <div class="feature-item">
+        <span class="feature-icon">🏁</span>
+        <div>
+          <h3>Track Challenges</h3>
+          <p>Master loops, jumps and turns.</p>
+        </div>
+      </div>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-content">
+      <div class="feature-item">
+        <span class="feature-icon">🎮</span>
+        <div>
+          <h3>Keyboard Controls</h3>
+          <p>Drive using simple controls.</p>
+        </div>
+      </div>
 
-      <a href="#" class="logo">POLY<span>TRACK</span></a>
+      <div class="feature-item">
+        <span class="feature-icon">🛠️</span>
+        <div>
+          <h3>Track Editor</h3>
+          <p>Create and share custom tracks.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT POLYTRACK -->
+  <section class="content-section" id="about">
+
+    <div class="container content-container">
+
+      <span class="eyebrow">ABOUT THE GAME</span>
+
+      <h2>What Is PolyTrack?</h2>
 
       <p>
-        An independent fan website. Not affiliated with
-        or endorsed by the PolyTrack developer.
+        PolyTrack is a low-poly 3D racing game created by
+        Kodub. It combines fast driving with creative track
+        designs, challenging turns, loops and jumps.
+        Instead of simply racing against other cars,
+        players focus on completing tracks as quickly
+        and accurately as possible.
       </p>
 
-      <p class="copyright">
-        © <span id="year"></span> PolyTrack Play.
-        All rights reserved.
+      <p>
+        Every run gives you another opportunity to improve.
+        You can learn the layout of a track, find better
+        racing lines and work toward a faster completion
+        time. This time-trial style of gameplay makes
+        PolyTrack appealing to players who enjoy
+        challenging driving games.
+      </p>
+
+      <p>
+        Another interesting feature is the built-in
+        level editor. It lets players create their own
+        racing tracks, export them and share their
+        creations with other players.
       </p>
 
     </div>
-  </footer>
 
-  <script src="script.js"></script>
+  </section>
+
+
+  <!-- CONTROLS -->
+  <section class="controls-section" id="controls">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">LEARN THE BASICS</span>
+        <h2>PolyTrack Game Controls</h2>
+        <p>Use these keyboard controls to drive and navigate the game.</p>
+      </div>
+
+      <div class="controls-card">
+
+        <div class="control-row">
+          <span>Accelerate</span>
+          <div><kbd>W</kbd> <kbd>↑</kbd></div>
+        </div>
+
+        <div class="control-row">
+          <span>Brake</span>
+          <div><kbd>S</kbd> <kbd>↓</kbd></div>
+        </div>
+
+        <div class="control-row">
+          <span>Steer Left</span>
+          <div><kbd>A</kbd> <kbd>←</kbd></div>
+        </div>
+
+        <div class="control-row">
+          <span>Steer Right</span>
+          <div><kbd>D</kbd> <kbd>→</kbd></div>
+        </div>
+
+        <div class="control-row">
+          <span>Restart / Checkpoint</span>
+          <div><kbd>R</kbd> <kbd>Enter</kbd></div>
+        </div>
+
+      </div>
+
+      <p class="controls-note">
+        Click inside the game window before using your keyboard.
+        Some controls may depend on the game version.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- GAMEPLAY -->
+  <section class="content-section">
+
+    <div class="container content-container">
+
+      <span class="eyebrow">RACING EXPERIENCE</span>
+
+      <h2>Explore the PolyTrack Racing Game</h2>
+
+      <h3>Race Against the Clock</h3>
+
+      <p>
+        PolyTrack focuses on time-based racing.
+        Your goal is to complete each course while
+        improving your driving technique and reducing
+        your completion time. Small steering adjustments
+        and better timing can make a difference.
+      </p>
+
+      <h3>Navigate Loops and Jumps</h3>
+
+      <p>
+        Racing tracks feature different shapes and
+        challenging sections. You may encounter
+        elevated roads, sharp turns, loops and jumps
+        that require careful control. Learning when
+        to accelerate, brake and steer is important
+        for completing a track successfully.
+      </p>
+
+      <h3>Create Custom Racing Tracks</h3>
+
+      <p>
+        The level editor adds a creative side to
+        PolyTrack. Players can build their own courses
+        using different track pieces, experiment with
+        layouts and export their creations to share
+        with others.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW TO PLAY -->
+  <section class="how-section">
+
+    <div class="container content-container">
+
+      <span class="eyebrow">QUICK START GUIDE</span>
+
+      <h2>How to Play PolyTrack</h2>
+
+      <div class="steps-grid">
+
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <h3>Open the Game</h3>
+          <p>
+            Load the game above and wait for the
+            main menu to appear.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <h3>Choose a Track</h3>
+          <p>
+            Select a racing course and get ready
+            to start driving.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <h3>Start Racing</h3>
+          <p>
+            Use your keyboard to accelerate,
+            brake and steer around the course.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">04</span>
+          <h3>Improve Your Time</h3>
+          <p>
+            Practice difficult sections and
+            try to achieve a faster result.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TIPS -->
+  <section class="content-section">
+
+    <div class="container content-container">
+
+      <span class="eyebrow">DRIVING TIPS</span>
+
+      <h2>Tips to Improve Your PolyTrack Racing Skills</h2>
+
+      <ul class="tips-list">
+        <li>
+          <strong>Learn the track:</strong>
+          Pay attention to corners, jumps and
+          upcoming obstacles before trying to
+          improve your time.
+        </li>
+
+        <li>
+          <strong>Control your speed:</strong>
+          Accelerating at the right moment can
+          help you maintain control through
+          difficult sections.
+        </li>
+
+        <li>
+          <strong>Practice steering:</strong>
+          Use small steering adjustments when
+          navigating narrow or curved roads.
+        </li>
+
+        <li>
+          <strong>Use checkpoints:</strong>
+          Learn how restarting works so you can
+          practice challenging sections efficiently.
+        </li>
+
+        <li>
+          <strong>Keep practicing:</strong>
+          Repeated attempts help you understand
+          the course and find a better racing line.
+        </li>
+      </ul>
+
+    </div>
+
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+
+    <div class="container content-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">COMMON QUESTIONS</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <details>
+        <summary>What is PolyTrack?</summary>
+        <p>
+          PolyTrack is a low-poly 3D racing game
+          developed by Kodub. It focuses on
+          time trials, challenging tracks and
+          custom track creation.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I play PolyTrack online?</summary>
+        <p>
+          You can play through the embedded
+          browser game on this page when the
+          game host is available and permits
+          embedding.
+        </p>
+      </details>
+
+      <details>
+        <summary>Is PolyTrack a free racing game?</summary>
+        <p>
+          The developer provides a browser
+          version of PolyTrack. Availability
+          and features depend on the version
+          and hosting platform.
+        </p>
+      </details>
+
+      <details>
+        <summary>What are the PolyTrack controls?</summary>
+        <p>
+          Use W, A, S and D or the arrow keys
+          for driving. R or Enter can be used
+          to restart at a checkpoint.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does PolyTrack have a track editor?</summary>
+        <p>
+          Yes. PolyTrack includes a level editor
+          that allows players to build tracks,
+          export them and share their creations.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I play PolyTrack on mobile?</summary>
+        <p>
+          The developer lists touchscreen and
+          smartphone support for the game.
+          The experience may depend on the
+          particular browser version.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why is the game not loading?</summary>
+        <p>
+          Check your internet connection and
+          reload the game. If the embedded
+          version is unavailable, try opening
+          it in a new browser tab.
+        </p>
+      </details>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="container footer-inner">
+
+    <a href="#home" class="brand">
+      POLY<span>TRACK</span>
+    </a>
+
+    <p>
+      An independent fan website. PolyTrack is created by Kodub.
+      This website is not affiliated with or endorsed by the developer.
+    </p>
+
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#controls">Controls</a>
+      <a href="#faq">FAQs</a>
+      <a href="https://www.kodub.com/apps/polytrack"
+         target="_blank" rel="noopener noreferrer">
+        Official Game
+      </a>
+    </div>
+
+    <p class="copyright">
+      © <span id="year"></span> PolyTrack. All rights reserved.
+    </p>
+
+  </div>
+
+</footer>
+
+<script src="script.js?v=3"></script>
 
 </body>
 </html>
