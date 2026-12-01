@@ -1,0 +1,18 @@
+---
+const facts = [
+  ["Release date", "Not independently verified"],
+  ["Developer", "Kodub (verify source attribution)"],
+  ["Genre", "3D racing"],
+  ["Rating", "Not verified"],
+  ["Votes", "Not verified"],
+  ["Platform", "Browser"]
+];
+---
+<section class="info-strip" aria-label="Game information">
+  {facts.map(([label, value]) => (
+    <div class="info-item">
+      <span class="info-label">{label}</span>
+      <strong>{value}</strong>
+    </div>
+  ))}
+</section>

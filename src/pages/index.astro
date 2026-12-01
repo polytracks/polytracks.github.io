@@ -1,0 +1,94 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import GamePlayer from "../components/GamePlayer.astro";
+import GameToolbar from "../components/GameToolbar.astro";
+import GameInfo from "../components/GameInfo.astro";
+import RelatedGames from "../components/RelatedGames.astro";
+---
+<MainLayout
+  title="PolyTrack – Play Online, Controls, Tips & Racing Guides"
+  description="Play PolyTrack online and explore game information, controls, racing tips and related racing games."
+>
+  <div class="site-wrap">
+    <Header />
+    <main>
+      <GamePlayer />
+      <GameToolbar />
+      <GameInfo />
+      <article class="article-content">
+        <div class="article-topline"><span class="eyebrow">GAME GUIDE</span><span class="reading-time">Helpful guide · Updated as details are verified</span></div>
+        <h2>PolyTrack: Play Online and Learn How to Race</h2>
+        <p class="article-lead">PolyTrack is a low-poly 3D racing experience built around driving, track layouts and improving your performance. This guide introduces the game, explains how to approach a run, and shares practical ideas for getting more comfortable with its racing challenges.</p>
+
+        <nav class="toc" aria-label="Table of contents">
+          <strong>In this guide</strong>
+          <a href="#about">About PolyTrack</a>
+          <a href="#getting-started">Getting started</a>
+          <a href="#controls">Controls and handling</a>
+          <a href="#racing-tips">Racing tips</a>
+          <a href="#tracks">Understanding tracks</a>
+          <a href="#performance">Browser performance</a>
+          <a href="#faq">Frequently asked questions</a>
+        </nav>
+
+        <h3 id="about">What is PolyTrack?</h3>
+        <p>PolyTrack is a browser-focused racing game presented with a clean, low-poly visual style. Instead of relying on highly detailed environments, this visual approach uses simplified shapes, clear silhouettes and bold track geometry. The result is a racing experience in which the road, corners, elevation changes and the player's movement are easy to read at speed.</p>
+        <p>Racing games are often about more than reaching the finish line. They ask players to learn how a vehicle responds, judge the shape of the road, choose a sensible line through a corner and repeat sections until their driving becomes more consistent. PolyTrack's track-based format makes those skills central to the experience.</p>
+
+        <h3 id="getting-started">How to get started</h3>
+        <p>Start by allowing the game area above to finish loading. If the player remains blank, check whether your browser blocks third-party frames, disable strict content-blocking for the page if you trust the source, or open the game source in a separate tab. The game may also take a little time to initialize on a slower connection.</p>
+        <p>When the game appears, look for its own start prompt, menu or instructions. Begin with a straightforward run rather than trying to set a perfect time immediately. Your first attempt is useful for learning the track layout, seeing where the road narrows and noticing which corners require the most care.</p>
+        <p>Before driving, check the in-game control instructions. Keyboard mappings can vary between versions and hosts, so the instructions shown by the game itself should be treated as the authoritative control reference. If the game offers a practice or restart option, use it to become familiar with the opening section.</p>
+
+        <h3 id="controls">Controls and vehicle handling</h3>
+        <p>In a keyboard-based racing game, the most common control pattern uses directional keys or WASD for steering and movement. However, do not assume every build uses the same mapping. Check the on-screen instructions before playing, especially if the car does not respond as expected.</p>
+        <p>Good handling starts with small, deliberate inputs. Large steering corrections can make a vehicle swing across the track, particularly when travelling quickly. Try to anticipate a corner and begin adjusting your direction before reaching its tightest point. Once the vehicle is aligned with the exit, gradually straighten your steering and prepare for the next section.</p>
+        <p>If the game supports camera or input settings, take a moment to choose a view that makes the road ahead easy to judge. A comfortable view can help you recognize upcoming turns and track edges earlier.</p>
+
+        <h3 id="racing-tips">Practical tips for improving your runs</h3>
+        <p><strong>Look ahead.</strong> Focus on the next corner or change in elevation rather than only watching the car. Looking farther down the track gives you more time to prepare.</p>
+        <p><strong>Use smooth steering.</strong> Make controlled adjustments instead of repeatedly turning from one extreme to the other. Smooth inputs help keep the car stable and make your runs more repeatable.</p>
+        <p><strong>Learn one section at a time.</strong> If a track has a difficult sequence, concentrate on that section. Notice where you begin turning, how much room you have on exit and whether you are carrying too much speed into the next corner.</p>
+        <p><strong>Prioritize clean runs.</strong> A fast attempt is not always a good attempt. First aim to complete the track without unnecessary mistakes. Once you can do that consistently, experiment with slightly different lines and braking or acceleration timing where the game supports them.</p>
+        <p><strong>Repeat with a purpose.</strong> After each attempt, identify one thing to improve. Changing several habits at once makes it harder to understand what helped. Small, focused adjustments are easier to evaluate.</p>
+
+        <h3 id="tracks">Understanding track layouts</h3>
+        <p>Track design has a major effect on how a racing game feels. Straight sections reward stable positioning, while tight corners demand earlier preparation. Elevation changes can affect how clearly you see the road ahead, and narrow sections leave less room for correcting a mistake.</p>
+        <p>As you learn a route, divide it into recognizable landmarks: the start, a distinctive bend, a jump or slope if present, a narrow passage and the final approach. These landmarks create a mental map. With practice, you can begin preparing for the next feature before it fills the screen.</p>
+        <p>Do not assume the shortest-looking line is always the quickest or safest. A line that allows a smooth exit may be more useful than cutting tightly into a corner and losing control. The best approach depends on the track geometry and the game's handling model.</p>
+
+        <h3 id="performance">Playing smoothly in your browser</h3>
+        <p>For a better browser experience, close unnecessary tabs and applications if the game stutters. Keep your browser updated and use a stable connection while the game loads. On a laptop, connecting the power adapter and selecting a balanced or performance power mode may help if the system is limiting graphics performance.</p>
+        <p>If the iframe does not load, try opening the supplied game source directly. Some browsers or privacy extensions restrict embedded content. If the game works in a separate tab but not inside this page, the issue may be related to the source site's frame policy rather than your device.</p>
+        <p>On mobile, use landscape orientation if the game recommends it and make sure the browser has enough visible space for the controls. Touch support depends on the specific game build, so a keyboard may be required for some versions.</p>
+
+        <h3>Is PolyTrack free to play?</h3>
+        <p>Availability and access conditions depend on the version and website hosting the game. Check the game provider's own page for current access details, terms and any attribution requirements. This website is an independent fan-oriented information project and should not be mistaken for the original developer's official website.</p>
+
+        <h3 id="faq">Frequently asked questions</h3>
+        <h4>Can I play PolyTrack in a browser?</h4>
+        <p>This page provides an embedded browser player from the configured game source. If embedding is unavailable in your browser, use the source website directly.</p>
+        <h4>Which controls should I use?</h4>
+        <p>Check the instructions displayed by the particular game build. Keyboard mappings can differ between versions.</p>
+        <h4>Why is the game not loading?</h4>
+        <p>The source may be unavailable, the browser may block embedded content, or a privacy extension may prevent the frame from loading. Try the source in a separate tab to narrow down the issue.</p>
+        <h4>How can I improve my racing performance?</h4>
+        <p>Look ahead, steer smoothly, learn the track in sections and focus on completing consistent runs before chasing faster times.</p>
+        <h4>Is this the official PolyTrack website?</h4>
+        <p>No. This is an independent website for game information and guides. Check the original developer's channels for official announcements and authoritative game information.</p>
+      </article>
+      <div id="guides" class="guide-callout">
+        <div><span class="eyebrow">KEEP LEARNING</span><h2>Build better racing habits</h2><p>Use the guide above as a starting point, then practice one track section at a time.</p></div>
+        <a class="button button-secondary" href="#player-title">Back to game ↑</a>
+      </div>
+      <RelatedGames />
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/PolyTrack/"><span class="brand-mark">P</span><span>POLY<span class="brand-accent">TRACK</span></span></a>
+      <p>Independent game information and racing guides. Not affiliated with the original game developer.</p>
+      <nav aria-label="Footer navigation"><a href="/PolyTrack/about/">About</a><a href="#guides">Guides</a><a href="mailto:hello@example.com">Contact</a><a href="/PolyTrack/privacy/">Privacy</a></nav>
+      <small>© <span id="current-year"></span> PolyTrack fan information project.</small>
+    </footer>
+  </div>
+</MainLayout>

@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+const {
+  title = "PolyTrack – Play Online",
+  description = "Explore PolyTrack gameplay, controls, racing tips and related racing games.",
+  canonical = "https://samadkara9.github.io/PolyTrack/"
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15191c" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/PolyTrack/favicon.svg" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>

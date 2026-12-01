@@ -1,0 +1,23 @@
+---
+const gameUrl = "https://polytrack-online.github.io/file/";
+---
+<section class="player-section" aria-labelledby="player-title">
+  <div class="player-heading">
+    <div>
+      <p class="eyebrow"><span class="live-dot"></span> BROWSER RACING</p>
+      <h1 id="player-title">Play PolyTrack Online</h1>
+    </div>
+    <span class="player-tag">3D RACING</span>
+  </div>
+  <div class="game-frame-shell" id="game-frame-shell">
+    <iframe
+      id="polytrack-frame"
+      src={gameUrl}
+      title="PolyTrack browser game"
+      allow="fullscreen; gamepad; autoplay"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+  <p class="player-note">If the game does not load, check your connection or open the game source directly.</p>
+</section>
