@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="Play PolyTrack online in your browser. Race through challenging tracks, master tight turns, improve your times and explore more driving games.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://samadkara9.github.io/PolyTrack/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PolyTrack – Play the Racing Game Online">
+  <meta property="og:description" content="Race through challenging tracks in PolyTrack. Play in your browser and discover more driving games.">
+  <meta property="og:url" content="https://samadkara9.github.io/PolyTrack/">
+  <title>PolyTrack – Play the Racing Game Online</title>
+  <link rel="preconnect" href="https://polytrack-online.github.io">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="PolyTrack home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">POLY<span>TRACK</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a class="nav-link active" href="#game">Play</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#controls">How to Play</a>
+        <a class="nav-link" href="#more-games">More Games</a>
+      </nav>
+
+      <form class="header-search" id="searchForm" role="search">
+        <label class="sr-only" for="gameSearch">Search games</label>
+        <input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-shell game-section" id="game">
+      <div class="section-kicker"><span class="live-dot"></span> BROWSER RACING GAME</div>
+      <div class="game-heading">
+        <div>
+          <h1>PolyTrack</h1>
+          <p class="game-subtitle">Build your racing line. Chase a faster time.</p>
+        </div>
+        <span class="game-tag">DRIVING&nbsp; / &nbsp;RACING</span>
+      </div>
+
+      <div class="player-frame">
+        <div class="player-loading" id="playerLoading">
+          <span class="loader" aria-hidden="true"></span>
+          <strong>Loading PolyTrack</strong>
+          <span>Please wait while the game loads.</span>
+        </div>
+        <iframe
+          id="gameFrame"
+          src="https://polytrack-online.github.io/file/"
+          title="Play PolyTrack racing game"
+          allow="fullscreen; autoplay; gamepad"
+          allowfullscreen
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <div class="player-error" id="playerError" hidden>
+          <strong>Game not loading?</strong>
+          <span>The game host may be unavailable or may block embedding. Try reloading or opening the game directly.</span>
+          <a href="https://polytrack-online.github.io/file/" target="_blank" rel="noopener noreferrer">Open game in a new tab</a>
+        </div>
+      </div>
+
+      <div class="game-toolbar" aria-label="Game controls">
+        <div class="toolbar-status"><span class="status-indicator"></span><span>Game player</span></div>
+        <div class="toolbar-actions">
+          <button class="tool-button" id="reloadGame" type="button" title="Reload game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 17A8 8 0 0 0 19 12a8 8 0 0 0-13.8-5L4 8"></path></svg>
+            <span>Reload</span>
+          </button>
+          <button class="tool-button" id="openGame" type="button" title="Open game in a new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
+            <span>Open game</span>
+          </button>
+          <button class="tool-button tool-button-primary" id="fullscreenGame" type="button" title="Enter fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"></path></svg>
+            <span>Fullscreen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-info-strip" aria-label="Game information">
+        <div class="info-item"><span class="info-label">GAME</span><strong>PolyTrack</strong></div>
+        <div class="info-item"><span class="info-label">GENRE</span><strong>Racing</strong></div>
+        <div class="info-item"><span class="info-label">PLATFORM</span><strong>Browser</strong></div>
+        <div class="info-item"><span class="info-label">PLAY MODE</span><strong>Single player</strong></div>
+        <div class="info-item"><span class="info-label">PRICE</span><strong>Free to play</strong></div>
+      </div>
+    </section>
+
+    <section class="page-shell content-layout">
+      <article class="article-content" id="about">
+        <div class="section-kicker">GAME OVERVIEW</div>
+        <h2>About PolyTrack</h2>
+        <p class="article-lead">PolyTrack is a fast-paced low-poly driving experience built around precision, momentum and mastering the course ahead. Take the wheel, learn each section of the track and work toward a cleaner, quicker run.</p>
+
+        <h3>What is PolyTrack?</h3>
+        <p>PolyTrack is a browser-based racing game with a distinctive minimalist visual style. Its clean geometric scenery keeps the focus on the road, the vehicle and the decisions you make at speed. Instead of relying on a crowded interface, the experience puts the track front and center. That makes it easy to understand the basic goal: drive smoothly, react to the shape of the course and improve your performance with every attempt.</p>
+        <p>The low-poly presentation gives the game a recognizable look while keeping the scene visually readable. Corners, slopes, ramps and track boundaries become important landmarks. As you become familiar with a course, you can begin to anticipate what comes next rather than reacting at the last moment. That sense of learning and refinement is a big part of the appeal of time-focused racing games.</p>
+
+        <h3>How to play PolyTrack</h3>
+        <p>Start by allowing the game to finish loading in the player above. If the game offers a track or mode selection, choose one and begin with a comfortable pace. Your first run is a chance to understand the layout. Notice where the track narrows, where turns tighten and where the road changes elevation. Avoid making sudden steering corrections when a gentler adjustment will keep the vehicle balanced.</p>
+        <p>Once you know the route, focus on consistency. Enter corners with enough control to stay on the racing surface, then accelerate when the vehicle is pointing in the direction you want to travel. A smooth line is often more useful than a series of sharp corrections. If you make a mistake, use the game's restart option when available and treat the next attempt as a chance to improve one section at a time.</p>
+
+        <h3>Driving tips for better runs</h3>
+        <ul>
+          <li><strong>Look ahead:</strong> Watch the next bend or slope instead of focusing only on the area directly in front of the car.</li>
+          <li><strong>Steer smoothly:</strong> Small, controlled inputs can help you maintain a predictable line through corners.</li>
+          <li><strong>Learn the track:</strong> Remember difficult sections and prepare for them before you arrive.</li>
+          <li><strong>Manage your speed:</strong> Carry speed where the road allows it, but avoid entering a tight turn too quickly.</li>
+          <li><strong>Practice consistently:</strong> Change one part of your approach at a time so you can tell what improves your run.</li>
+        </ul>
+
+        <h3>Why the track matters</h3>
+        <p>In a precision racer, the course is more than a background. Its width, direction changes and elevation determine how you should approach each section. A wide, flowing bend may reward maintaining momentum, while a sharp corner calls for earlier preparation. Ramps and uneven sections can also change how you need to position the vehicle. Learning to read these visual clues turns each attempt into a more deliberate drive.</p>
+        <p>Try to build a mental map as you play. Identify a few reference points: the approach to a difficult turn, a change in road height or a section where you tend to drift wide. Use those landmarks to make your next attempt more controlled. Rather than trying to fix every mistake at once, choose one corner or one stretch of road and work on it until it feels repeatable.</p>
+
+        <h3>Play in your browser</h3>
+        <p>This page loads the game from an external game address inside an embedded player. That means the game itself is served by its host, while this website provides the surrounding page, information and navigation. A stable internet connection may be needed for the game and its resources to load. If the player remains blank, reload it or use the Open Game button to visit the game host directly. Some browsers, extensions or security settings can affect embedded content.</p>
+        <p>For the best experience, use an up-to-date desktop browser and a keyboard if the game supports keyboard controls. On smaller screens, the player adjusts to the available width, but the game's own touch and mobile support depends on the game version. You can use the fullscreen control above to give the game more room when your browser permits fullscreen mode.</p>
+
+
+        <h3>Make each attempt count</h3>
+        <p>It can be tempting to drive at maximum speed from the first second, but a deliberate warm-up run can save time in the long run. Use an early attempt to identify the most demanding parts of the course. On the next run, concentrate on one of those areas: brake or ease off earlier if needed, choose a clearer entry angle and avoid turning more sharply than the corner requires. When that section becomes more predictable, move your attention to the next one. This simple practice routine makes progress easier to recognize.</p>
+        <p>It is also useful to distinguish between a mistake caused by speed and one caused by steering. If you repeatedly leave the track at the same corner, try approaching it a little slower before changing your steering technique. If you stay on the road but lose momentum, experiment with a smoother path through the bend. Small adjustments are easier to evaluate than changing several things at once. Remember that the best approach depends on the specific course and the physics of the game version you are playing.</p>
+
+        <h3>Browser and device experience</h3>
+        <p>For a smoother session, close unnecessary browser tabs and allow the game a moment to initialize before using its controls. If the page seems unresponsive, check whether the game has finished loading and whether the browser has paused a background tab. On desktop, a current version of Chrome, Firefox, Edge or Safari is generally a sensible starting point, although actual compatibility depends on the game host. Keep your browser updated and avoid downloading unofficial files that claim to unlock extra game features.</p>
+        <p>On a phone or tablet, rotate the device if the game itself recommends landscape orientation. The surrounding website is responsive, but the embedded game controls and touch support are determined by the external game. If the game is difficult to control on a small display, try a larger screen or open the game directly in its own tab. Fullscreen mode can also reduce distractions and give the play area more room.</p>
+
+        <h3>Enjoy the challenge responsibly</h3>
+        <p>Racing games are most enjoyable when you treat each run as practice rather than a test you must pass. Take a short break if repeated attempts become frustrating, and return with a fresh view of the track. You can set a small personal goal, such as completing a difficult section without leaving the road, before trying to improve the overall time. This keeps the experience focused on learning and makes each improvement feel rewarding.</p>
+
+        <h3>Frequently asked questions</h3>
+        <div class="faq-list">
+          <details><summary>Is PolyTrack playable in a browser?</summary><p>This page embeds the supplied browser game address. Playability depends on the external host being online and allowing the game to load in an iframe.</p></details>
+          <details><summary>Do I need to install anything?</summary><p>The embedded version is intended to run in a compatible web browser. The game host may have its own requirements, so follow any instructions shown by the game.</p></details>
+          <details><summary>Why is the game player blank?</summary><p>The external host may be temporarily unavailable, your browser may be blocking embedded content, or the host may disallow iframe embedding. Try reloading or opening the game in a new tab.</p></details>
+          <details><summary>Can I play in fullscreen?</summary><p>Use the Fullscreen button in the toolbar. Fullscreen availability depends on your browser and the permissions provided by the embedded game.</p></details>
+          <details><summary>How can I improve my racing time?</summary><p>Learn the course, look ahead, steer smoothly and focus on making one section more consistent with each attempt.</p></details>
+        </div>
+
+        <p class="editorial-note">Game availability, controls and features may change if the external game host updates its version. This page is an independent game guide and is not an official PolyTrack publisher page.</p>
+      </article>
+
+      <aside class="sidebar">
+        <div class="sidebar-card" id="controls">
+          <div class="section-kicker">QUICK GUIDE</div>
+          <h3>How to play</h3>
+          <p>Use the controls shown inside the game. If keyboard controls are supported, common driving layouts may include:</p>
+          <div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move / steer</span></div>
+          <div class="key-row"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>Alternative keys</span></div>
+          <p class="small-muted">Exact controls can vary by game version. Check the in-game instructions.</p>
+        </div>
+        <div class="sidebar-card">
+          <div class="section-kicker">RACING TIP</div>
+          <h3>Keep your line smooth</h3>
+          <p>Look through the corner, make measured steering inputs and avoid correcting too late.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="page-shell more-games-section" id="more-games">
+      <div class="section-heading-row">
+        <div>
+          <div class="section-kicker">KEEP PLAYING</div>
+          <h2>More racing games</h2>
+          <p class="section-description">Explore more driving ideas and discover your next track challenge.</p>
+        </div>
+        <span class="section-count">GAME COLLECTION</span>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <a class="game-card" href="#game" data-search="polytrack racing driving">
+          <div class="game-art art-green"><span class="art-label">RACING</span><span class="car-shape">▰</span></div>
+          <div class="game-card-copy"><strong>PolyTrack</strong><span>Precision racing</span></div>
+        </a>
+        <a class="game-card" href="#more-games" data-search="track racing time trial">
+          <div class="game-art art-blue"><span class="art-label">TIME TRIAL</span><span class="car-shape">▰</span></div>
+          <div class="game-card-copy"><strong>Track Time Trial</strong><span>Beat your best time</span></div>
+        </a>
+        <a class="game-card" href="#more-games" data-search="city driving car">
+          <div class="game-art art-orange"><span class="art-label">DRIVING</span><span class="car-shape">▰</span></div>
+          <div class="game-card-copy"><strong>City Drive</strong><span>Urban driving concept</span></div>
+        </a>
+        <a class="game-card" href="#more-games" data-search="speed circuit racing">
+          <div class="game-art art-purple"><span class="art-label">CIRCUIT</span><span class="car-shape">▰</span></div>
+          <div class="game-card-copy"><strong>Speed Circuit</strong><span>Cornering challenge</span></div>
+        </a>
+      </div>
+      <p class="collection-note">More games can be added here when you provide their authorized playable URLs and titles. The sample cards above are design placeholders, not links to verified playable games.</p>
+      <p class="search-empty" id="searchEmpty" hidden>No matching games found. Try another search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">POLY<span>TRACK</span></span></a>
+      <p>Independent browser gaming guide. Play, practice and enjoy the track.</p>
+      <div class="footer-links"><a href="#about">About</a><a href="#controls">How to Play</a><a href="mailto:contact@example.com">Contact</a><a href="#main">Back to top ↑</a></div>
+      <small>© <span id="currentYear"></span> PolyTrack fan website. Not an official game publisher.</small>
+    </div>
+  </footer>
+</body>
+</html>
