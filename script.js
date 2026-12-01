@@ -3,8 +3,8 @@
 // POLYTRACK PLAY - WEBSITE SETTINGS
 // ===================================
 
-// Paste your actual PolyTrack embed URL below.
-const EMBED_URL = "PASTE_YOUR_EMBED_LINK_HERE";
+// Your PolyTrack game URL
+const EMBED_URL = "https://polytrack-online.github.io/file/";
 
 // Game elements
 const gameFrame = document.getElementById("gameFrame");
@@ -12,22 +12,13 @@ const gameWrapper = document.getElementById("gameWrapper");
 const gamePlaceholder = document.getElementById("gamePlaceholder");
 const fullscreenButton = document.getElementById("fullscreenButton");
 
-// Load the embedded game
+// Load PolyTrack game
 function loadGame() {
-
-  if (
-    !EMBED_URL ||
-    EMBED_URL === "PASTE_YOUR_EMBED_LINK_HERE"
-  ) {
-    gamePlaceholder.style.display = "grid";
-    return;
-  }
-
   try {
     const url = new URL(EMBED_URL);
 
-    if (!["https:", "http:"].includes(url.protocol)) {
-      throw new Error("Invalid embed URL");
+    if (url.protocol !== "https:") {
+      throw new Error("HTTPS URL required.");
     }
 
     gameFrame.src = url.href;
@@ -35,41 +26,35 @@ function loadGame() {
     gamePlaceholder.style.display = "none";
 
   } catch (error) {
+    console.error("Game URL error:", error);
     gamePlaceholder.style.display = "grid";
-    console.error("Please check your PolyTrack embed URL.", error);
   }
 }
 
 // Fullscreen functionality
 fullscreenButton.addEventListener("click", async () => {
-
   try {
-
     if (!document.fullscreenElement) {
       await gameWrapper.requestFullscreen();
     } else {
       await document.exitFullscreen();
     }
-
   } catch (error) {
-    console.error("Fullscreen is unavailable:", error);
+    console.error("Fullscreen error:", error);
   }
-
 });
 
-// Update fullscreen button text
+// Update fullscreen button
 document.addEventListener("fullscreenchange", () => {
-
   fullscreenButton.textContent =
     document.fullscreenElement
       ? "✕ Exit Fullscreen"
       : "⛶ Fullscreen";
-
 });
 
-// Update copyright year
+// Automatic copyright year
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Initialize website
+// Initialize game
 loadGame();
