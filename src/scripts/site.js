@@ -1,93 +1,149 @@
+
 const $ = (selector) => document.querySelector(selector);
 
 const frame = $("#polytrack-frame");
 const shell = $("#game-frame-shell");
-const status = $("#toolbar-status");
 
-function announce(message) {
-  if (status) {
-    status.textContent = message;
-    window.setTimeout(() => { if (status.textContent === message) status.textContent = ""; }, 2600);
-  }
-}
-
+// LIKE BUTTON
 const likeButton = $("#like-button");
 const likeCount = $("#like-count");
+
 if (likeButton && likeCount) {
   const liked = localStorage.getItem("polytrack-liked") === "true";
+
   likeButton.setAttribute("aria-pressed", String(liked));
-  likeButton.querySelector("span").textContent = liked ? "♥" : "♡";
+
+  const icon = likeButton.querySelector("span");
+  if (icon) icon.textContent = liked ? "♥" : "♡";
+
   likeCount.textContent = liked ? "1" : "0";
+
   likeButton.addEventListener("click", () => {
     const next = likeButton.getAttribute("aria-pressed") !== "true";
+
     likeButton.setAttribute("aria-pressed", String(next));
-    likeButton.querySelector("span").textContent = next ? "♥" : "♡";
+
+    if (icon) icon.textContent = next ? "♥" : "♡";
+
     likeCount.textContent = next ? "1" : "0";
+
     localStorage.setItem("polytrack-liked", String(next));
-    announce(next ? "Liked on this device" : "Like removed");
   });
 }
 
+// FAVORITE BUTTON
 const favoriteButton = $("#favorite-button");
+
 if (favoriteButton) {
   const saved = localStorage.getItem("polytrack-favorite") === "true";
+
   favoriteButton.setAttribute("aria-pressed", String(saved));
-  favoriteButton.querySelector("span").textContent = saved ? "★" : "☆";
+
+  const icon = favoriteButton.querySelector("span");
+  if (icon) icon.textContent = saved ? "★" : "☆";
+
   favoriteButton.addEventListener("click", () => {
     const next = favoriteButton.getAttribute("aria-pressed") !== "true";
+
     favoriteButton.setAttribute("aria-pressed", String(next));
-    favoriteButton.querySelector("span").textContent = next ? "★" : "☆";
+
+    if (icon) icon.textContent = next ? "★" : "☆";
+
     localStorage.setItem("polytrack-favorite", String(next));
-    announce(next ? "Saved in this browser" : "Removed from saved games");
   });
 }
 
+// SHARE BUTTON
 $("#share-button")?.addEventListener("click", async () => {
-  const shareData = { title: document.title, text: "Play PolyTrack and explore racing guides.", url: window.location.href };
+  const shareData = {
+    title: document.title,
+    text: "Play PolyTrack and explore racing guides.",
+    url: window.location.href
+  };
+
   try {
-    if (navigator.share) await navigator.share(shareData);
-    else { await navigator.clipboard.writeText(window.location.href); announce("Page link copied"); }
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(window.location.href);
+    }
   } catch (error) {
-    if (error?.name !== "AbortError") announce("Unable to share from this browser");
+    if (error?.name !== "AbortError") {
+      console.error("Sharing failed:", error);
+    }
   }
 });
 
+// FULLSCREEN BUTTON
 $("#fullscreen-button")?.addEventListener("click", async () => {
   try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await (shell?.requestFullscreen?.() ?? frame?.requestFullscreen?.());
-  } catch { announce("Fullscreen is not available here"); }
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (shell?.requestFullscreen) {
+      await shell.requestFullscreen();
+    } else if (frame?.requestFullscreen) {
+      await frame.requestFullscreen();
+    }
+  } catch (error) {
+    console.error("Fullscreen failed:", error);
+  }
 });
 
+// RESTART BUTTON
 $("#restart-button")?.addEventListener("click", () => {
   if (!frame) return;
+
   const current = frame.src;
+
   frame.src = "about:blank";
-  window.setTimeout(() => { frame.src = current; }, 80);
-  announce("Reloading game");
+
+  window.setTimeout(() => {
+    frame.src = current;
+  }, 80);
 });
 
+// MOBILE MENU
 $("#mobile-menu-button")?.addEventListener("click", (event) => {
   const button = event.currentTarget;
   const nav = $("#main-nav");
+
   const open = button.getAttribute("aria-expanded") !== "true";
+
   button.setAttribute("aria-expanded", String(open));
+
   nav?.classList.toggle("is-open", open);
 });
 
+// SEARCH
 $("#site-search")?.addEventListener("submit", (event) => {
   event.preventDefault();
+
   const query = $("#search-input")?.value.trim().toLowerCase();
+
   if (!query) return;
-  const matches = [...document.querySelectorAll("main h1, main h2, main h3, .game-card h3")]
-    .filter((el) => el.textContent.toLowerCase().includes(query));
+
+  const matches = [
+    ...document.querySelectorAll(
+      "main h1, main h2, main h3, .game-card h3"
+    )
+  ].filter((element) =>
+    element.textContent.toLowerCase().includes(query)
+  );
+
   if (matches.length) {
-    matches[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    matches[0].scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
     matches[0].setAttribute("tabindex", "-1");
     matches[0].focus({ preventScroll: true });
-    announce(`${matches.length} matching section${matches.length === 1 ? "" : "s"} found`);
-  } else announce("No matching section found on this page");
+  }
 });
 
+// FOOTER YEAR
 const year = $("#current-year");
-if (year) year.textContent = new Date().getFullYear();
+
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
