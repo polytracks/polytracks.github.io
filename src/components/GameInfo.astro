@@ -29,7 +29,7 @@ const facts = [
 <style>
   .game-info {
     width: min(100%, 650px);
-    margin: 12px 0 22px;
+    margin: 12px 0 22px 3vw;
     overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--line);
@@ -81,5 +81,12 @@ const facts = [
 
   .game-info tbody tr:nth-child(even) {
     background: var(--panel2);
+  }
+
+  @media (max-width: 900px) {
+    .game-info {
+      width: 100%;
+      margin: 12px 0 22px;
+    }
   }
 </style>
