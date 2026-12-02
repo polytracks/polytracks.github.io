@@ -1,22 +1,196 @@
-<div class="game-toolbar" role="toolbar" aria-label="Game actions">
-  <div class="toolbar-group">
-    <button class="tool-button" id="like-button" type="button" aria-pressed="false">
-      <span aria-hidden="true">♡</span><span>Like</span><span class="tool-count" id="like-count">0</span>
+
+<div class="game-toolbar">
+  <div class="toolbar-heading">
+    <nav class="game-breadcrumb" aria-label="Breadcrumb">
+      <a href="/PolyTrack/">Home</a>
+      <span>/</span>
+      <a href="/PolyTrack/#related-games">Racing Games</a>
+      <span>/</span>
+      <span aria-current="page">PolyTrack</span>
+    </nav>
+
+    <div class="game-title-row">
+      <h1 id="player-title">Play PolyTrack Online</h1>
+      <span class="player-tag">3D RACING</span>
+    </div>
+  </div>
+
+  <div class="toolbar-actions" role="toolbar" aria-label="Game actions">
+    <button class="game-action" id="restart-button" type="button">
+      <span aria-hidden="true">↻</span>
+      <span>Restart</span>
     </button>
-    <button class="tool-button" id="favorite-button" type="button" aria-pressed="false">
-      <span aria-hidden="true">☆</span><span>Save</span>
+
+    <button class="game-action" id="fullscreen-button" type="button">
+      <span aria-hidden="true">⛶</span>
+      <span>Fullscreen</span>
     </button>
-    <button class="tool-button" id="share-button" type="button">
-      <span aria-hidden="true">↗</span><span>Share</span>
+
+    <button class="game-action" id="favorite-button" type="button" aria-pressed="false">
+      <span aria-hidden="true">♡</span>
+      <span>Favorite</span>
+    </button>
+
+    <button class="game-action" id="share-button" type="button">
+      <span aria-hidden="true">↗</span>
+      <span>Share</span>
+    </button>
+
+    <button class="game-action" id="like-button" type="button" aria-pressed="false">
+      <span aria-hidden="true">♡</span>
+      <span>Like</span>
+      <span class="tool-count" id="like-count">0</span>
     </button>
   </div>
-  <div class="toolbar-group">
-    <button class="tool-button" id="restart-button" type="button">
-      <span aria-hidden="true">↻</span><span>Reload game</span>
-    </button>
-    <button class="tool-button tool-button-primary" id="fullscreen-button" type="button">
-      <span aria-hidden="true">⛶</span><span>Fullscreen</span>
-    </button>
-  </div>
+
   <span class="toolbar-status" id="toolbar-status" aria-live="polite"></span>
 </div>
+
+<style>
+  .game-toolbar {
+    width: min(100%, 1100px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+    margin: 10px auto 12px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    position: relative;
+  }
+
+  .toolbar-heading {
+    flex: 1 1 270px;
+    min-width: 0;
+  }
+
+  .game-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .game-breadcrumb a:hover {
+    color: var(--green);
+  }
+
+  .game-breadcrumb [aria-current="page"] {
+    color: var(--green-soft);
+  }
+
+  .game-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .game-title-row h1 {
+    margin: 0;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(21px, 2.5vw, 27px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .player-tag {
+    color: var(--green);
+    background: #20291a;
+    border: 1px solid #526c34;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .game-action {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s ease;
+  }
+
+  .game-action > span:first-child {
+    color: var(--green);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .game-action:hover,
+  .game-action[aria-pressed="true"] {
+    background: #273222;
+    border-color: #536d38;
+    color: var(--green);
+  }
+
+  .tool-count {
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .toolbar-status {
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    color: var(--green-soft);
+    font-size: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .game-toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .toolbar-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    .game-action {
+      width: 100%;
+      padding: 9px 6px;
+    }
+
+    .game-title-row h1 {
+      font-size: 21px;
+    }
+  }
+</style>
