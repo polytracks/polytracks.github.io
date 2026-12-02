@@ -649,7 +649,8 @@ button {
 
 /* MOBILE */
 
-.site-wrap {
+@media (max-width: 760px) {
+  .site-wrap {
   width: 100%;
   max-width: none;
   padding-left: 12px;
