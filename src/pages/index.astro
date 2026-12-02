@@ -20,8 +20,6 @@ import RelatedGames from "../components/RelatedGames.astro";
       <GameInfo />
 
       <article class="article-content">
-        <h2>Play PolyTrack Online: Game Guide, Controls, Maps &amp; Codes</h2>
-
         <p class="article-lead">
           PolyTrack is an exciting low-poly 3D racing game where players drive through challenging tracks,
           perform jumps, navigate sharp turns, and compete to achieve faster completion times. Its
@@ -500,6 +498,13 @@ import RelatedGames from "../components/RelatedGames.astro";
 </MainLayout>
 
 <style>
+  /* Match the article width and left/right edges to the game player. */
+  .article-content {
+    width: min(100%, 1100px);
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+
   .article-figure {
     margin: 28px 0;
   }
