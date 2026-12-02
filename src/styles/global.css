@@ -158,7 +158,7 @@ button {
 /* GAME PLAYER */
 
 .player-section {
-  width: min(100%, 1100px);
+  width: min(100%, 1262px);
   margin: 0 auto 10px;
 }
 
@@ -197,7 +197,8 @@ button {
 .game-frame-shell {
   position: relative;
   width: 100%;
-  height: clamp(260px, 62vh, 560px);
+  aspect-ratio: 1.87 / 1;
+  height: auto;
   overflow: hidden;
   background: #080b0c;
   border: 1px solid #35413a;
@@ -696,8 +697,8 @@ button {
     font-size: 23px;
   }
 
-  .game-frame-shell {
-  height: clamp(220px, 55vh, 420px);
+.game-frame-shell {
+  height: auto;
   border-radius: 9px;
 }
 
