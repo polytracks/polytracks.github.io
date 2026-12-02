@@ -1,14 +1,129 @@
+
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import Header from "../components/Header.astro";
 ---
-<MainLayout title="About This PolyTrack Fan Guide" description="Learn about this independent PolyTrack information and racing guide website.">
-  <div class="site-wrap"><Header /><main class="simple-page">
-    <p class="eyebrow">ABOUT THIS WEBSITE</p>
-    <h1>About this PolyTrack guide</h1>
-    <p>This is an independent informational website created to help visitors learn about PolyTrack, understand racing gameplay and discover related driving games.</p>
-    <p>This website is not the official PolyTrack website and is not affiliated with or endorsed by the original developer. Game names and marks belong to their respective owners. Please consult the relevant rights holders for official information, permissions and game terms.</p>
-    <p>We aim to keep guides useful, clearly written and updated when reliable information is available.</p>
-    <a class="button button-primary" href="/PolyTrack/">Return to homepage</a>
-  </main></div>
+
+<MainLayout
+  title="About Us – PolyTrack"
+  description="Learn about PolyTrack, our website, gaming experience, racing guides and commitment to providing an enjoyable online gaming experience."
+  canonical="https://samadkara9.github.io/PolyTrack/about/"
+>
+  <div class="site-wrap">
+    <Header />
+
+    <main>
+      <article class="article-content simple-page">
+        <div class="article-topline">
+          <span class="eyebrow">ABOUT US</span>
+        </div>
+
+        <h1>About PolyTrack</h1>
+
+        <p class="article-lead">
+          Welcome to PolyTrack! Our goal is to make online racing games
+          accessible and enjoyable while providing useful information,
+          gameplay guidance and resources for players.
+        </p>
+
+        <h3>Who We Are</h3>
+        <p>
+          We are a team of web developers and gaming enthusiasts who
+          enjoy creating accessible online gaming experiences.
+          We focus on building a website that is easy to navigate,
+          works smoothly across different devices and helps players
+          discover and enjoy racing games.
+        </p>
+
+        <h3>What We Offer</h3>
+        <p>
+          PolyTrack brings together an online gaming experience and
+          helpful information for players. We aim to make it easier
+          for visitors to explore the game, understand its features
+          and improve their racing skills.
+        </p>
+
+        <ul>
+          <li>Online access to the PolyTrack game experience.</li>
+          <li>Helpful gameplay instructions and control information.</li>
+          <li>Practical racing tips and track guidance.</li>
+          <li>Information about related racing and driving games.</li>
+          <li>A responsive experience for desktop and mobile visitors.</li>
+        </ul>
+
+        <h3>Our Mission</h3>
+        <p>
+          Our mission is to provide visitors with a simple, enjoyable
+          and informative gaming destination. We continuously work
+          to improve website usability, content quality, accessibility
+          and performance.
+        </p>
+
+        <h3>Website Updates</h3>
+        <p>
+          We regularly review our website and make improvements where
+          necessary. This includes updating website content, improving
+          navigation, fixing technical issues and making the overall
+          browsing experience better.
+        </p>
+
+        <h3>Our Commitment</h3>
+        <p>
+          We value our visitors and aim to provide a reliable,
+          user-friendly experience. We welcome suggestions, feedback
+          and questions that can help us improve the website.
+        </p>
+
+        <h3>Get in Touch</h3>
+        <p>
+          Have a question, suggestion or feedback? We would be happy
+          to hear from you.
+        </p>
+        <p>
+          Visit our <a href="/PolyTrack/contact/">Contact Us</a> page
+          to get in touch with our team.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/PolyTrack/">
+            <span class="brand-mark">P</span>
+            <span>POLY<span class="brand-accent">TRACK</span></span>
+          </a>
+          <p>
+            Play PolyTrack online and explore exciting racing games,
+            driving challenges and the latest gaming updates.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Categories</h3>
+          <nav aria-label="Game categories">
+            <a href="/PolyTrack/#related-games">Racing Games</a>
+            <a href="/PolyTrack/#related-games">Driving Games</a>
+            <a href="/PolyTrack/#related-games">New Games</a>
+            <a href="/PolyTrack/#related-games">Hot Games</a>
+          </nav>
+        </div>
+
+        <div class="footer-column">
+          <h3>Pages</h3>
+          <nav aria-label="Footer pages">
+            <a href="/PolyTrack/contact/">Contact Us</a>
+            <a href="/PolyTrack/privacy/">Privacy Policy</a>
+            <a href="/PolyTrack/about/">About Us</a>
+            <a href="/PolyTrack/dmca/">DMCA</a>
+            <a href="/PolyTrack/disclaimer/">Disclaimer</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="current-year"></span> PolyTrack. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
 </MainLayout>
