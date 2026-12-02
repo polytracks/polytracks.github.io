@@ -11,40 +11,61 @@ const facts = [
 ];
 ---
 
-<section class="game-info" aria-label="PolyTrack game information">
-  <h2>Game Information</h2>
+<section class="game-info-layout" aria-label="Game information and advertisement">
 
-  <table>
-    <tbody>
-      {facts.map(([label, value]) => (
-        <tr>
-          <th scope="row">{label}</th>
-          <td>{value}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <div class="game-info">
+    <h2>Game Information</h2>
+
+    <table>
+      <tbody>
+        {facts.map(([label, value]) => (
+          <tr>
+            <th scope="row">{label}</th>
+            <td>{value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="game-ad-placeholder" aria-label="Advertisement">
+    <span class="ad-label">ADVERTISEMENT</span>
+
+    <div class="ad-content">
+      <span class="ad-icon">▧</span>
+      <strong>Advertisement Space</strong>
+      <p>Ad placement reserved</p>
+    </div>
+  </aside>
+
 </section>
 
 <style>
-  .game-info {
+  .game-info-layout {
     width: min(100%, 1100px);
-    margin: 12px auto 25px;
+    margin: 12px auto 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .game-info {
+    min-width: 0;
     overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 9px;
   }
 
   .game-info h2 {
     margin: 0;
-    padding: 11px 15px;
+    padding: 9px 12px;
     color: var(--text);
     background: #20291f;
     border-bottom: 1px solid var(--line);
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
   }
 
   .game-info table {
@@ -55,10 +76,10 @@ const facts = [
 
   .game-info th,
   .game-info td {
-    padding: 10px 15px;
+    padding: 7px 11px;
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 11px;
+    line-height: 1.45;
   }
 
   .game-info tr:last-child th,
@@ -67,9 +88,9 @@ const facts = [
   }
 
   .game-info th {
-    width: 35%;
-    text-align: left;
+    width: 37%;
     color: var(--muted);
+    text-align: left;
     font-weight: 600;
   }
 
@@ -84,15 +105,65 @@ const facts = [
     background: var(--panel2);
   }
 
-  @media (max-width: 480px) {
-    .game-info th,
-    .game-info td {
-      padding: 9px 10px;
-      font-size: 11px;
+  .game-ad-placeholder {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--panel);
+    border: 1px dashed #52634b;
+    border-radius: 9px;
+    text-align: center;
+  }
+
+  .ad-label {
+    align-self: flex-start;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+  }
+
+  .ad-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ad-icon {
+    color: var(--green);
+    font-size: 27px;
+  }
+
+  .ad-content strong {
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  .ad-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  @media (max-width: 650px) {
+    .game-info-layout {
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    .game-info th {
-      width: 34%;
+    .game-ad-placeholder {
+      min-height: 160px;
+    }
+
+    .game-info th,
+    .game-info td {
+      padding: 8px 9px;
+      font-size: 10px;
     }
   }
 </style>
