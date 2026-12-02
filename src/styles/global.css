@@ -46,8 +46,11 @@ button {
 }
 
 .site-wrap {
-  width: min(calc(100% - 40px), var(--max));
-  margin: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: clamp(16px, 3.5vw, 60px);
+  padding-right: clamp(16px, 3.5vw, 60px);
 }
 
 /* HEADER */
@@ -194,7 +197,7 @@ button {
 .game-frame-shell {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: clamp(260px, 62vh, 560px);
   overflow: hidden;
   background: #080b0c;
   border: 1px solid #35413a;
@@ -646,10 +649,12 @@ button {
 
 /* MOBILE */
 
-@media (max-width: 760px) {
-  .site-wrap {
-    width: min(calc(100% - 24px), var(--max));
-  }
+.site-wrap {
+  width: 100%;
+  max-width: none;
+  padding-left: 12px;
+  padding-right: 12px;
+}
 
   .site-header {
     min-height: 0;
@@ -691,8 +696,9 @@ button {
   }
 
   .game-frame-shell {
-    border-radius: 9px;
-  }
+  height: clamp(220px, 55vh, 420px);
+  border-radius: 9px;
+}
 
   .game-toolbar {
     justify-content: center;
