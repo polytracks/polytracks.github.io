@@ -11,47 +11,25 @@ const facts = [
 ];
 ---
 
-<section class="game-info-layout" aria-label="Game information and advertisement">
+<section class="game-info" aria-label="Game information">
+  <h2>Game Information</h2>
 
-  <div class="game-info">
-    <h2>Game Information</h2>
-
-    <table>
-      <tbody>
-        {facts.map(([label, value]) => (
-          <tr>
-            <th scope="row">{label}</th>
-            <td>{value}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-
-  <aside class="game-ad-placeholder" aria-label="Advertisement">
-    <span class="ad-label">ADVERTISEMENT</span>
-
-    <div class="ad-content">
-      <span class="ad-icon">▧</span>
-      <strong>Advertisement Space</strong>
-      <p>Ad placement reserved</p>
-    </div>
-  </aside>
-
+  <table>
+    <tbody>
+      {facts.map(([label, value]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          <td>{value}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
 </section>
 
 <style>
-  .game-info-layout {
-    width: min(100%, 1100px);
-    margin: 12px auto 22px;
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-    align-items: stretch;
-    gap: 14px;
-  }
-
   .game-info {
-    min-width: 0;
+    width: min(100%, 650px);
+    margin: 12px 0 22px;
     overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--line);
@@ -103,67 +81,5 @@ const facts = [
 
   .game-info tbody tr:nth-child(even) {
     background: var(--panel2);
-  }
-
-  .game-ad-placeholder {
-    min-height: 260px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 15px;
-    background: var(--panel);
-    border: 1px dashed #52634b;
-    border-radius: 9px;
-    text-align: center;
-  }
-
-  .ad-label {
-    align-self: flex-start;
-    color: var(--muted);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .12em;
-  }
-
-  .ad-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .ad-icon {
-    color: var(--green);
-    font-size: 27px;
-  }
-
-  .ad-content strong {
-    color: var(--text);
-    font-size: 12px;
-  }
-
-  .ad-content p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 10px;
-  }
-
-  @media (max-width: 650px) {
-    .game-info-layout {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .game-ad-placeholder {
-      min-height: 160px;
-    }
-
-    .game-info th,
-    .game-info td {
-      padding: 8px 9px;
-      font-size: 10px;
-    }
   }
 </style>
