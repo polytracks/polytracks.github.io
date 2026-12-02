@@ -1,42 +1,98 @@
 
 ---
-const gameUrl = "https://polytrack-online.github.io/file/";
+const facts = [
+  ["Developer", "Kodub"],
+  ["Rating", "8.9 (based on last 6 months)"],
+  ["Released", "August 2024"],
+  ["Last Updated", "June 2026"],
+  ["Game engine", "HTML5"],
+  ["Platforms", "Browser (desktop, mobile, tablet)"],
+  ["Orientation", "Landscape"]
+];
 ---
 
-<section class="player-section" aria-label="PolyTrack game player">
-  <div class="game-frame-shell" id="game-frame-shell">
-    <iframe
-      id="polytrack-frame"
-      src={gameUrl}
-      title="PolyTrack browser game"
-      allow="fullscreen; gamepad; autoplay"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
-  </div>
+<section class="game-info" aria-label="PolyTrack game information">
+  <h2>Game Information</h2>
+
+  <table>
+    <tbody>
+      {facts.map(([label, value]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          <td>{value}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
 </section>
 
 <style>
-  .player-section {
+  .game-info {
     width: min(100%, 1100px);
-    margin: 0 auto;
-  }
-
-  .game-frame-shell {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    position: relative;
+    margin: 12px auto 25px;
     overflow: hidden;
-    background: #080b0c;
-    border: 1px solid #303a3d;
-    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
   }
 
-  .game-frame-shell iframe {
-    display: block;
+  .game-info h2 {
+    margin: 0;
+    padding: 11px 15px;
+    color: var(--text);
+    background: #20291f;
+    border-bottom: 1px solid var(--line);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .game-info table {
     width: 100%;
-    height: 100%;
-    border: 0;
-    background: #080b0c;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .game-info th,
+  .game-info td {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .game-info tr:last-child th,
+  .game-info tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .game-info th {
+    width: 35%;
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .game-info td {
+    color: var(--text);
+    text-align: left;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .game-info tbody tr:nth-child(even) {
+    background: var(--panel2);
+  }
+
+  @media (max-width: 480px) {
+    .game-info th,
+    .game-info td {
+      padding: 9px 10px;
+      font-size: 11px;
+    }
+
+    .game-info th {
+      width: 34%;
+    }
   }
 </style>
