@@ -1,18 +1,42 @@
+
 ---
-const facts = [
-  ["Release date", "Not independently verified"],
-  ["Developer", "Kodub (verify source attribution)"],
-  ["Genre", "3D racing"],
-  ["Rating", "Not verified"],
-  ["Votes", "Not verified"],
-  ["Platform", "Browser"]
-];
+const gameUrl = "https://polytrack-online.github.io/file/";
 ---
-<section class="info-strip" aria-label="Game information">
-  {facts.map(([label, value]) => (
-    <div class="info-item">
-      <span class="info-label">{label}</span>
-      <strong>{value}</strong>
-    </div>
-  ))}
+
+<section class="player-section" aria-label="PolyTrack game player">
+  <div class="game-frame-shell" id="game-frame-shell">
+    <iframe
+      id="polytrack-frame"
+      src={gameUrl}
+      title="PolyTrack browser game"
+      allow="fullscreen; gamepad; autoplay"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
 </section>
+
+<style>
+  .player-section {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+  }
+
+  .game-frame-shell {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    background: #080b0c;
+    border: 1px solid #303a3d;
+    border-radius: 12px;
+  }
+
+  .game-frame-shell iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #080b0c;
+  }
+</style>
