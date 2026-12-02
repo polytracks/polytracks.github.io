@@ -817,3 +817,17 @@ button {
     font-size: 10px;
   }
 }
+
+/* FINAL GAME IFRAME HEIGHT FIX */
+.game-frame-shell {
+  width: 100%;
+  height: clamp(280px, 40vw, 500px) !important;
+  aspect-ratio: auto !important;
+  overflow: hidden;
+}
+
+.game-frame-shell iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
