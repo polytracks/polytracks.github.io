@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const categories = [
+  { slug: "racing-games", title: "Racing Games", description: "Explore online racing games, tracks and high-speed challenges." },
+  { slug: "driving-games", title: "Driving Games", description: "Discover driving games and browser-based driving experiences." },
+  { slug: "hot-games", title: "Hot Games", description: "Explore popular and featured games on PolyTrack." },
+  { slug: "new-games", title: "New Games", description: "Find the latest games added to PolyTrack." }
+] as const;
+
+export async function getStaticPaths() {
+  return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const allGames = await getCollection("games");
+const games = allGames.filter((game) => game.data.categories.includes(category.slug));
+---
+
+<MainLayout title={`${category.title} | PolyTrack`} description={category.description}>
+  <div class="site-wrap">
+    <Header />
+    <main class="category-page">
+      <nav class="category-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{category.title}</span></nav>
+      <header class="category-heading">
+        <p class="eyebrow">EXPLORE POLYTRACK</p>
+        <h1>{category.title}</h1>
+        <p>{category.description}</p>
+      </header>
+
+      {games.length > 0 ? (
+        <div class="category-game-grid">
+          {games.map((game) => (
+            <a class="category-game-card" href={`/games/${game.id.replace(/\.md$/, "")}/`}>
+              {game.data.thumbnail ? <img src={game.data.thumbnail} alt={game.data.title} loading="lazy" /> : <div class="category-game-placeholder">{game.data.title}</div>}
+              <div class="category-game-copy">
+                <span class="category-game-badge">{game.data.badge}</span>
+                <h2>{game.data.title}</h2>
+                <p>{game.data.description}</p>
+                <span class="category-game-link">Play game →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="category-empty">
+          <h2>Games coming soon</h2>
+          <p>We're preparing games for this category. Please check back soon.</p>
+          <a href="/">Explore the homepage</a>
+        </div>
+      )}
+    </main>
+    <Footer />
+  </div>
+</MainLayout>
+
+<style>
+  .category-page { width: min(100%, 1100px); min-height: 55vh; margin: 0 auto; padding: 22px 0 50px; }
+  .category-breadcrumb { display: flex; gap: 9px; color: var(--muted); font-size: 12px; }
+  .category-breadcrumb a:hover { color: var(--green); }
+  .category-heading { margin: 28px 0 25px; }
+  .category-heading h1 { margin: 0 0 8px; color: var(--text); font: 700 clamp(28px, 4vw, 38px) 'Space Grotesk', sans-serif; }
+  .category-heading > p:last-child { max-width: 650px; color: var(--muted); }
+  .category-game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .category-game-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s, transform .2s; }
+  .category-game-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .category-game-card img, .category-game-placeholder { display: grid; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel2); color: var(--green); place-items: center; font: 700 18px 'Space Grotesk', sans-serif; }
+  .category-game-copy { padding: 15px; }
+  .category-game-badge { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+  .category-game-copy h2 { margin: 5px 0; font: 700 19px 'Space Grotesk', sans-serif; }
+  .category-game-copy p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .category-game-link { color: var(--green); font-size: 12px; font-weight: 700; }
+  .category-empty { padding: 35px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+  .category-empty h2 { margin-top: 0; font: 700 21px 'Space Grotesk', sans-serif; }
+  .category-empty p { color: var(--muted); }
+  .category-empty a { display: inline-block; margin-top: 8px; color: var(--green); font-weight: 700; }
+  @media (max-width: 760px) { .category-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .category-game-grid { grid-template-columns: 1fr; } }
+</style>
