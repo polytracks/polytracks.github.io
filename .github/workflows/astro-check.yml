@@ -1,4 +1,4 @@
-name: Astro Build Check
+name: Astro Build Check # Verify all publishing branch changes
 
 on:
   push:
