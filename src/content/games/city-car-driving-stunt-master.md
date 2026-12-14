@@ -11,7 +11,7 @@ platforms: "Browser"
 orientation: "Landscape"
 ---
 
-City Car Driving: Stunt Master brings a car-driving experience straight to your browser. Open the game in the player above and use the on-screen instructions to get familiar with its controls. You can begin without installing a separate desktop application, making it convenient to try a quick driving session.
+City Car Driving: Stunt Master brings a car-driving experience straight to your browser. Open the game in the player above and use the on-screen instructions to get familiar with its controls. You can begin without installing a separate desktop application, making it convenient to try a quick driving session. It fits quick breaks.
 
 ## What Makes City Car Driving: Stunt Master Worth Playing?
 
