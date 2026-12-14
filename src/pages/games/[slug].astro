@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from "astro:content";
+import GamePostLayout from "../../layouts/GamePostLayout.astro";
+
+export async function getStaticPaths() {
+  const games = await getCollection("games");
+  return games.map((game) => ({
+    params: { slug: game.id.replace(/\.md$/, "") },
+    props: { game }
+  }));
+}
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+const facts: Array<[string, string]> = [
+  ["Developer", game.data.developer ?? "Not specified"],
+  ["Rating", game.data.rating ?? "Not specified"],
+  ["Released", game.data.released ?? "Not specified"],
+  ["Last Updated", game.data.lastUpdated ?? "Not specified"],
+  ["Game engine", game.data.engine ?? "HTML5"],
+  ["Platforms", game.data.platforms ?? "Browser"],
+  ["Orientation", game.data.orientation ?? "Landscape"]
+];
+---
+
+<GamePostLayout
+  title={game.data.title}
+  description={game.data.description}
+  gameUrl={game.data.gameUrl}
+  badge={game.data.badge}
+  categories={game.data.categories}
+  facts={facts}
+  gameKey={game.id.replace(/\.md$/, "")}
+>
+  <Content />
+</GamePostLayout>
