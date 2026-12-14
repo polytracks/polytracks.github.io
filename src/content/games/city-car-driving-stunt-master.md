@@ -15,7 +15,7 @@ City Car Driving: Stunt Master brings a car-driving experience straight to your 
 
 ## What Makes City Car Driving: Stunt Master Worth Playing?
 
-The appeal of City Car Driving: Stunt Master is its focus on getting behind the wheel and exploring a driving challenge at your own pace. Rather than needing a lengthy setup, the browser player gives you a direct way to access the game. The exact objectives and available actions are presented in the game itself, so take a moment to review its menus before starting.
+The appeal of City Car Driving: Stunt Master is its focus on getting behind the wheel and exploring a driving challenge. The browser player gives you direct game access. The exact objectives and available actions are presented in the game itself, so take a moment to review its menus before starting.
 
 ### City Car Driving: Stunt Master Driving Experience
 
