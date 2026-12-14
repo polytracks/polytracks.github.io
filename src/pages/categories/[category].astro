@@ -4,14 +4,13 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 
-const categories = [
-  { slug: "racing-games", title: "Racing Games", description: "Explore online racing games, tracks and high-speed challenges." },
-  { slug: "driving-games", title: "Driving Games", description: "Discover driving games and browser-based driving experiences." },
-  { slug: "hot-games", title: "Hot Games", description: "Explore popular and featured games on PolyTrack." },
-  { slug: "new-games", title: "New Games", description: "Find the latest games added to PolyTrack." }
-] as const;
-
 export async function getStaticPaths() {
+  const categories = [
+    { slug: "racing-games", title: "Racing Games", description: "Explore online racing games, tracks and high-speed challenges." },
+    { slug: "driving-games", title: "Driving Games", description: "Discover driving games and browser-based driving experiences." },
+    { slug: "hot-games", title: "Hot Games", description: "Explore popular and featured games on PolyTrack." },
+    { slug: "new-games", title: "New Games", description: "Find the latest games added to PolyTrack." }
+  ] as const;
   return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
 }
 
