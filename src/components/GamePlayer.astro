@@ -1,6 +1,6 @@
 
 ---
-const gameUrl = "https://polytrack-online.github.io/file/";
+const { gameUrl = "https://polytrack-online.github.io/file/", gameTitle = "PolyTrack browser game" } = Astro.props;
 ---
 
 <section class="player-section" aria-label="PolyTrack game player">
@@ -8,7 +8,7 @@ const gameUrl = "https://polytrack-online.github.io/file/";
     <iframe
       id="polytrack-frame"
       src={gameUrl}
-      title="PolyTrack browser game"
+      title={gameTitle}
       allow="fullscreen; gamepad; autoplay"
       allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"
