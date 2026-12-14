@@ -2,6 +2,7 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 const gameUrl = "https://classroom2111.github.io/g69/class-583/";
 ---
@@ -117,17 +118,22 @@ const gameUrl = "https://classroom2111.github.io/g69/class-583/";
 
       </article>
 
-      <!-- Back to Homepage -->
-      <div class="back-home">
-        <a href="/">← Back to PolyTrack Homepage</a>
-      </div>
+      <!-- Related Game and Internal Links -->
+      <section class="related-game-link" aria-label="Explore another driving game">
+        <div>
+          <span class="related-kicker">MORE DRIVING GAMES</span>
+          <h2>Try City Car Driving: Stunt Master</h2>
+          <p>Explore another browser-based driving game on PolyTrack, or return to the homepage to discover more games.</p>
+        </div>
+        <div class="related-actions">
+          <a href="/games/city-car-driving-stunt-master/">Play City Car Driving: Stunt Master</a>
+          <a href="/">Explore Homepage</a>
+        </div>
+      </section>
 
     </main>
 
-    <footer class="rally-footer">
-      <a href="/">PolyTrack</a>
-      <span>Enjoy more online racing games.</span>
-    </footer>
+    <Footer />
 
   </div>
 </MainLayout>
@@ -310,21 +316,35 @@ const gameUrl = "https://classroom2111.github.io/g69/class-583/";
     font-weight: 600;
   }
 
-  .rally-footer {
+  .related-game-link {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    padding: 25px 15px;
-    border-top: 1px solid #303a37;
-    color: #899794;
-    font-size: 13px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin: 35px auto 10px;
+    max-width: 850px;
+    padding: 22px;
+    border: 1px solid #3a4b2d;
+    border-radius: 12px;
+    background: linear-gradient(115deg, #202b1b, #1d2527 75%);
   }
 
-  .rally-footer a {
+  .related-kicker { color: #a9d88b; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+  .related-game-link h2 { margin: 5px 0; color: #edf4ec; font-size: 20px; }
+  .related-game-link p { margin: 0; color: #aebbb7; font-size: 12px; line-height: 1.6; }
+  .related-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  .related-actions a {
+    padding: 10px 13px;
+    border: 1px solid #3a4b2d;
+    border-radius: 8px;
     color: #a9d88b;
+    background: #1d2422;
+    font-size: 11px;
     font-weight: 700;
     text-decoration: none;
+  }
+  @media (max-width: 700px) {
+    .related-game-link { align-items: flex-start; flex-direction: column; }
   }
 
   @media (max-width: 600px) {

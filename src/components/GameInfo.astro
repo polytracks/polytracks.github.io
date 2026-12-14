@@ -1,6 +1,6 @@
 
 ---
-const facts = [
+const { facts = [
   ["Developer", "Kodub"],
   ["Rating", "8.9 (based on last 6 months)"],
   ["Released", "August 2024"],
@@ -8,7 +8,7 @@ const facts = [
   ["Game engine", "HTML5"],
   ["Platforms", "Browser (desktop, mobile, tablet)"],
   ["Orientation", "Landscape"]
-];
+] } = Astro.props;
 ---
 
 <section class="game-info" aria-label="Game information">
