@@ -1,3 +1,4 @@
+
 <section class="related-section" id="related-games">
   <div class="section-heading">
     <div>
@@ -6,26 +7,146 @@
     </div>
     <span class="section-caption">Explore more driving experiences</span>
   </div>
+
   <div class="game-grid">
     <a class="game-card" href="/games/city-car-driving-stunt-master/">
-      <div class="game-card-art art-trackmania"><span>DRIVE</span></div>
-      <div class="game-card-copy"><span class="card-kicker">DRIVING</span><h3>City Car Driving: Stunt Master</h3><p>Open this browser-based driving game and explore its on-screen challenges.</p><span class="card-link">Play game ↗</span></div>
+      <div class="game-card-image">
+        <img
+          src="/images/city-car-driving-stunt-master.webp"
+          alt="City Car Driving Stunt Master gameplay"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="game-card-copy">
+        <span class="card-kicker">DRIVING</span>
+        <h3>City Car Driving: Stunt Master</h3>
+        <p>Explore a browser-based driving game and its on-screen challenges.</p>
+        <span class="card-link">Play game ↗</span>
+      </div>
     </a>
+
     <a class="game-card" href="/rally-point-3/">
-      <div class="game-card-art art-kart"><span>RALLY</span></div>
-      <div class="game-card-copy"><span class="card-kicker">RALLY RACING</span><h3>Rally Point 3</h3><p>Continue racing with another browser-based driving game.</p><span class="card-link">Play game ↗</span></div>
-    </a>
-    <a class="game-card" href="https://www.trackmania.com/" target="_blank" rel="noopener noreferrer">
-      <div class="game-card-art art-trackmania"><span>TM</span></div>
-      <div class="game-card-copy"><span class="card-kicker">RACING</span><h3>Trackmania</h3><p>Precision driving, fast tracks and time-based challenges.</p><span class="card-link">Explore game ↗</span></div>
-    </a>
-    <a class="game-card" href="https://www.drifthunters.com/" target="_blank" rel="noopener noreferrer">
-      <div class="game-card-art art-drift"><span>DRIFT</span></div>
-      <div class="game-card-copy"><span class="card-kicker">DRIFTING</span><h3>Drift Hunters</h3><p>Practice controlled slides and build your drifting skills.</p><span class="card-link">Explore game ↗</span></div>
-    </a>
-    <a class="game-card" href="https://supertuxkart.net/" target="_blank" rel="noopener noreferrer">
-      <div class="game-card-art art-kart"><span>KART</span></div>
-      <div class="game-card-copy"><span class="card-kicker">KART RACING</span><h3>SuperTuxKart</h3><p>A colorful kart-racing game with tracks and characters.</p><span class="card-link">Explore game ↗</span></div>
+      <div class="game-card-image">
+        <img
+          src="/images/rally-point-3.webp"
+          alt="Rally Point 3 racing gameplay"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="game-card-copy">
+        <span class="card-kicker">RALLY RACING</span>
+        <h3>Rally Point 3</h3>
+        <p>Enjoy challenging tracks and browser-based rally racing.</p>
+        <span class="card-link">Play game ↗</span>
+      </div>
     </a>
   </div>
 </section>
+
+<style>
+  .related-section {
+    margin: 0 0 48px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+
+  .section-heading h2 {
+    font: 700 29px 'Space Grotesk', sans-serif;
+    margin: 0;
+  }
+
+  .section-caption {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .game-card {
+    display: block;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: transform .2s, border-color .2s;
+  }
+
+  .game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+  }
+
+  .game-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--panel2);
+  }
+
+  .game-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+  }
+
+  .game-card:hover .game-card-image img {
+    transform: scale(1.04);
+  }
+
+  .game-card-copy {
+    padding: 17px;
+  }
+
+  .card-kicker {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    color: var(--green);
+  }
+
+  .game-card h3 {
+    font: 700 18px 'Space Grotesk', sans-serif;
+    margin: 5px 0;
+  }
+
+  .game-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 13px;
+  }
+
+  .card-link {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 750;
+  }
+
+  @media (max-width: 600px) {
+    .game-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .section-heading h2 {
+      font-size: 25px;
+    }
+  }
+</style>
