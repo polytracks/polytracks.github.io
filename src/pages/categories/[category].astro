@@ -87,7 +87,29 @@ const games = allGames.filter((game) => game.data.categories.includes(category.s
   .category-game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .category-game-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s, transform .2s; }
   .category-game-card:hover { border-color: var(--green); transform: translateY(-2px); }
-  .category-game-card img, .category-game-placeholder { display: grid; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel2); color: var(--green); place-items: center; font: 700 18px 'Space Grotesk', sans-serif; }
+  .category-game-card > img,
+.category-game-image img,
+.category-game-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--panel2);
+}
+
+.category-game-placeholder {
+  display: grid;
+  color: var(--green);
+  place-items: center;
+  font: 700 18px 'Space Grotesk', sans-serif;
+}
+
+.category-game-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--panel2);
+}
   .category-game-copy { padding: 15px; }
   .category-game-badge { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
   .category-game-copy h2 { margin: 5px 0; font: 700 19px 'Space Grotesk', sans-serif; }
