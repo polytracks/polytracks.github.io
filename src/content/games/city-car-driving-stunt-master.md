@@ -24,7 +24,7 @@ A good driving session starts with learning how the vehicle responds. Use the co
 
 ### Play in Your Browser
 
-You can launch the game from this page on a compatible device with a modern browser and a stable internet connection. Allow the embedded player a moment to load. If it does not appear, refresh the page or use the Open Game link above to visit the game directly. Browser performance can vary with device capability, available memory, and connection quality.
+You can launch the game from this page on a compatible device with a modern browser and a stable internet connection. Allow the embedded player a moment to load. If it does not appear, refresh the page and allow the embedded player another moment to load. Browser performance can vary with device capability, available memory, and connection quality.
 
 For a smoother session, close unnecessary browser tabs and keep the game window visible while playing. On desktop, follow the keyboard prompts displayed inside the game. On a touchscreen device, use any touch controls provided by the game interface. Controls may differ by version, so rely on the instructions shown during play.
 
