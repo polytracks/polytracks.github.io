@@ -1,381 +1,95 @@
 
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import GamePostLayout from "../layouts/GamePostLayout.astro";
 
 const gameUrl = "https://classroom2111.github.io/g69/class-583/";
 ---
 
-<MainLayout
-  title="Rally Point 3: Play Online Free"
+<GamePostLayout
+  title="Rally Point 3"
   description="Play Rally Point 3 online. Experience exciting racing action, challenging tracks, drifting and high-speed driving in this browser racing game."
-  canonical="https://polytracks.github.io/rally-point-3/"
+  gameUrl={gameUrl}
+  badge="RACING GAME"
+  categories={["racing-games"]}
+  gameKey="rally-point-3"
+  canonicalUrl="https://polytracks.github.io/rally-point-3/"
 >
-  <div class="rally-page">
-    <Header />
+  <h2>Play Rally Point 3 Online</h2>
 
-    <main class="rally-container">
+  <p>
+    Rally Point 3 is a racing game for players who enjoy
+    speed, challenging roads, and exciting driving
+    experiences. Get behind the wheel, explore the
+    available racing environments, and see how well
+    you can handle every turn. The game brings an
+    entertaining driving experience directly to your
+    browser without requiring a traditional download.
+  </p>
 
-      <!-- Breadcrumb -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <span>Rally Point 3</span>
-      </nav>
+  <p>
+    Whether you are a casual player or a fan of racing
+    games, Rally Point 3 gives you an opportunity to
+    test your reactions and improve your driving skills.
+    Focus on the road, maintain control of your vehicle,
+    and try to complete each challenge successfully.
+  </p>
 
-      <!-- Game Heading -->
-      <section class="game-heading">
+  <h2>Rally Point 3 Game Features</h2>
 
-        <h1>Rally Point 3</h1>
+  <ul>
+    <li>Fast-paced racing and driving gameplay.</li>
+    <li>Challenging roads and exciting turns.</li>
+    <li>Engaging 3D racing presentation.</li>
+    <li>Browser-based gameplay for convenient access.</li>
+    <li>An enjoyable experience for racing enthusiasts.</li>
+  </ul>
 
-       
-      </section>
+  <h2>How to Play Rally Point 3</h2>
 
-      <!-- Game Player -->
-      <section class="game-section" aria-label="Rally Point 3 game">
+  <p>
+    Start the game using the player above. Follow the
+    instructions displayed by the game to learn the
+    driving controls. Practice steering, controlling
+    your speed, and navigating difficult sections of
+    the road. Good timing and careful driving can help
+    you improve your performance.
+  </p>
 
+  <h2>Tips for a Better Racing Experience</h2>
 
-        <div class="game-frame">
-          <iframe
-            src={gameUrl}
-            title="Play Rally Point 3 Online"
-            width="100%"
-            height="100%"
-            loading="lazy"
-            allow="autoplay; fullscreen; gamepad"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
+  <p>
+    Avoid rushing into sharp turns without adjusting
+    your speed. Pay attention to the road ahead and
+    make smooth steering movements. Practice regularly
+    to become more comfortable with the driving
+    mechanics. If you make a mistake, try again and
+    learn from the previous attempt.
+  </p>
 
+  <h2>Play Rally Point 3 on PolyTrack</h2>
 
-      </section>
+  <p>
+    Ready to start racing? Open Rally Point 3 in the
+    game player above and enjoy the experience.
+    Explore the gameplay, improve your driving skills,
+    and challenge yourself to perform better with
+    every attempt.
+  </p>
 
-      <!-- Game Article -->
-      <article class="article-content">
-
-        <h2>Play Rally Point 3 Online</h2>
-
-        <p>
-          Rally Point 3 is a racing game for players who enjoy
-          speed, challenging roads, and exciting driving
-          experiences. Get behind the wheel, explore the
-          available racing environments, and see how well
-          you can handle every turn. The game brings an
-          entertaining driving experience directly to your
-          browser without requiring a traditional download.
-        </p>
-
-        <p>
-          Whether you are a casual player or a fan of racing
-          games, Rally Point 3 gives you an opportunity to
-          test your reactions and improve your driving skills.
-          Focus on the road, maintain control of your vehicle,
-          and try to complete each challenge successfully.
-        </p>
-
-        <h2>Rally Point 3 Game Features</h2>
-
-        <ul>
-          <li>Fast-paced racing and driving gameplay.</li>
-          <li>Challenging roads and exciting turns.</li>
-          <li>Engaging 3D racing presentation.</li>
-          <li>Browser-based gameplay for convenient access.</li>
-          <li>An enjoyable experience for racing enthusiasts.</li>
-        </ul>
-
-        <h2>How to Play Rally Point 3</h2>
-
-        <p>
-          Start the game using the player above. Follow the
-          instructions displayed by the game to learn the
-          driving controls. Practice steering, controlling
-          your speed, and navigating difficult sections of
-          the road. Good timing and careful driving can help
-          you improve your performance.
-        </p>
-
-        <h2>Tips for a Better Racing Experience</h2>
-
-        <p>
-          Avoid rushing into sharp turns without adjusting
-          your speed. Pay attention to the road ahead and
-          make smooth steering movements. Practice regularly
-          to become more comfortable with the driving
-          mechanics. If you make a mistake, try again and
-          learn from the previous attempt.
-        </p>
-
-        <h2>Play Rally Point 3 on PolyTrack</h2>
-
-        <p>
-          Ready to start racing? Open Rally Point 3 in the
-          game player above and enjoy the experience.
-          Explore the gameplay, improve your driving skills,
-          and challenge yourself to perform better with
-          every attempt.
-        </p>
-
-      </article>
-
-      <!-- Related Game and Internal Links -->
-      <section class="related-game-link" aria-label="Explore another driving game">
-        <div>
-          <span class="related-kicker">MORE DRIVING GAMES</span>
-          <h2>Try City Car Driving: Stunt Master</h2>
-          <p>Explore another browser-based driving game on PolyTrack, or return to the homepage to discover more games.</p>
-        </div>
-        <div class="related-actions">
-          <a href="/games/city-car-driving-stunt-master/">Play City Car Driving: Stunt Master</a>
-          <a href="/">Explore Homepage</a>
-        </div>
-      </section>
-
-    </main>
-
-    <Footer />
-
-  </div>
-</MainLayout>
-
-<style>
-  .rally-page {
-    min-height: 100vh;
-    background: #15191c;
-    color: #e9eeee;
-    font-family: inherit;
-  }
-
-  .rally-container {
-    width: min(1100px, 94%);
-    margin: 0 auto;
-    padding: 24px 0 60px;
-  }
-
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 30px;
-    color: #899794;
-    font-size: 13px;
-  }
-
-  .breadcrumb a {
-    color: #a9d88b;
-    text-decoration: none;
-  }
-
-  .game-heading {
-    margin-bottom: 24px;
-  }
-
-  .game-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #a9d88b;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-
-  .live-dot,
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #9bd76e;
-  }
-
-  .game-heading h1 {
-    margin: 12px 0;
-    color: #f4f7f3;
-    font-size: clamp(32px, 5vw, 46px);
-    line-height: 1.15;
-    font-weight: 700;
-  }
-
-  .game-heading p {
-    max-width: 700px;
-    color: #aebbb7;
-    font-size: 16px;
-    line-height: 1.8;
-  }
-
-  .game-section {
-    overflow: hidden;
-    border: 1px solid #303a37;
-    border-radius: 12px;
-    background: #1d2422;
-    box-shadow: 0 12px 35px rgba(0,0,0,.25);
-  }
-
-  .game-topbar,
-  .game-bottom {
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 18px;
-  }
-
-  .game-topbar {
-    border-bottom: 1px solid #303a37;
-  }
-
-  .game-status {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #dce8df;
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .open-game {
-    padding: 9px 14px;
-    border-radius: 6px;
-    background: #9bd76e;
-    color: #172016;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    transition: background .2s;
-  }
-
-  .open-game:hover {
-    background: #b4ed88;
-  }
-
-  .game-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 280px;
-    background: #101412;
-  }
-
-  .game-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-
-  .game-bottom {
-    color: #9ca9a4;
-    font-size: 12px;
-    border-top: 1px solid #303a37;
-  }
-
-  .article-content {
-    max-width: 850px;
-    margin: 55px auto 0;
-    color: #c2ccc7;
-    font-size: 16px;
-    line-height: 1.85;
-  }
-
-  .article-content h2 {
-    margin: 35px 0 13px;
-    color: #edf4ec;
-    font-size: 25px;
-    line-height: 1.35;
-    font-weight: 700;
-  }
-
-  .article-content p {
-    margin: 0 0 18px;
-  }
-
-  .article-content ul {
-    padding-left: 24px;
-    margin: 12px 0 24px;
-  }
-
-  .article-content li {
-    padding-left: 5px;
-    margin-bottom: 8px;
-  }
-
-  .article-content li::marker {
-    color: #9bd76e;
-  }
-
-  .back-home {
-    max-width: 850px;
-    margin: 35px auto 0;
-  }
-
-  .back-home a {
-    color: #a9d88b;
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .related-game-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-    margin: 35px auto 10px;
-    max-width: 850px;
-    padding: 22px;
-    border: 1px solid #3a4b2d;
-    border-radius: 12px;
-    background: linear-gradient(115deg, #202b1b, #1d2527 75%);
-  }
-
-  .related-kicker { color: #a9d88b; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-  .related-game-link h2 { margin: 5px 0; color: #edf4ec; font-size: 20px; }
-  .related-game-link p { margin: 0; color: #aebbb7; font-size: 12px; line-height: 1.6; }
-  .related-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-  .related-actions a {
-    padding: 10px 13px;
-    border: 1px solid #3a4b2d;
-    border-radius: 8px;
-    color: #a9d88b;
-    background: #1d2422;
-    font-size: 11px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  @media (max-width: 700px) {
-    .related-game-link { align-items: flex-start; flex-direction: column; }
-  }
-
-  @media (max-width: 600px) {
-    .rally-container {
-      width: 94%;
-      padding-top: 18px;
-    }
-
-    .game-frame {
-      aspect-ratio: 4 / 3;
-      min-height: 260px;
-    }
-
-    .game-topbar,
-    .game-bottom {
-      padding: 10px;
-      font-size: 11px;
-    }
-
-    .game-bottom {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .article-content {
-      margin-top: 35px;
-      font-size: 15px;
-    }
-
-    .article-content h2 {
-      font-size: 22px;
-    }
-  }
-</style>
+  <section slot="after-article" class="related-game-link" aria-label="Explore another driving game">
+    <div>
+      <span class="related-kicker">MORE DRIVING GAMES</span>
+      <h2>Try City Car Driving: Stunt Master</h2>
+      <p>
+        Explore another browser-based driving game on PolyTrack,
+        or return to the homepage to discover more games.
+      </p>
+    </div>
+    <div class="related-actions">
+      <a href="/games/city-car-driving-stunt-master/">
+        Play City Car Driving: Stunt Master
+      </a>
+      <a href="/">Explore Homepage</a>
+    </div>
+  </section>
+</GamePostLayout>
