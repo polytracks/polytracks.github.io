@@ -3,6 +3,7 @@ title: "City Car Driving: Stunt Master – Play Online"
 description: "Play City Car Driving: Stunt Master online and enjoy a browser-based driving game. Start playing directly in your browser without a download."
 gameUrl: "https://block-blast-pro.github.io/lesson302/lesson-64/"
 badge: "DRIVING GAME"
+thumbnail: "/images/city-car-driving-stunt-master.webp"
 categories:
   - racing-games
   - driving-games
