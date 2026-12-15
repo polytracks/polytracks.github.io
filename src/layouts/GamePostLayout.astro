@@ -1,3 +1,4 @@
+
 ---
 import MainLayout from "./MainLayout.astro";
 import Header from "../components/Header.astro";
@@ -5,90 +6,131 @@ import Footer from "../components/Footer.astro";
 import GamePlayer from "../components/GamePlayer.astro";
 import GameInfo from "../components/GameInfo.astro";
 
-const { title, description, gameUrl, badge = "ONLINE GAME", categories = [], facts = [], gameKey } = Astro.props;
+const {
+  title,
+  description,
+  gameUrl,
+  badge = "ONLINE GAME",
+  categories = [],
+  facts = [],
+  gameKey
+} = Astro.props;
+
 const categoryNames = {
   "racing-games": "Racing Games",
   "driving-games": "Driving Games",
   "hot-games": "Hot Games",
   "new-games": "New Games"
 };
+
 const firstCategory = categories[0] ?? "racing-games";
 const firstCategoryName = categoryNames[firstCategory] ?? "Games";
 ---
 
-<MainLayout title={title} description={description} canonical={`https://polytracks.github.io/games/${gameKey}/`}>
+<MainLayout
+  title={title}
+  description={description}
+  canonical={`https://polytracks.github.io/games/${gameKey}/`}
+>
   <div class="site-wrap">
     <Header />
-    <main>
-      <GamePlayer gameUrl={gameUrl} gameTitle={`Play ${title} online`} />
 
+    <main class="game-post">
+
+      <!-- 1. Game Player -->
+      <GamePlayer
+        gameUrl={gameUrl}
+        gameTitle={`Play ${title} online`}
+      />
+
+      <!-- 2. Title Bar and Breadcrumb -->
       <section class="game-toolbar" aria-label="Game title and navigation">
         <div class="toolbar-heading">
           <nav class="game-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>/</span>
-            <a href={`/categories/${firstCategory}/`}>{firstCategoryName}</a>
+            <a href={`/categories/${firstCategory}/`}>
+              {firstCategoryName}
+            </a>
             <span>/</span>
             <span aria-current="page">{title}</span>
           </nav>
+
           <div class="game-title-row">
             <h1>{title}</h1>
             <span class="player-tag">{badge}</span>
           </div>
         </div>
-        <a class="open-game" href={gameUrl} target="_blank" rel="noopener noreferrer">Open Game ↗</a>
       </section>
 
+      <!-- 3. Game Information -->
       <GameInfo facts={facts} />
 
-      <article class="article-content"><slot /></article>
+      <!-- 4. Article Content -->
+      <article class="article-content">
+        <slot />
+      </article>
 
-      <section class="related-game-link" aria-label="Related racing game">
-        <div>
-          <span class="related-kicker">KEEP RACING</span>
-          <h2>Explore More Racing Games</h2>
-          <p>Visit the PolyTrack homepage to discover more games, or continue with Rally Point 3.</p>
-        </div>
-        <div class="related-actions">
-          <a href="/">Explore Homepage</a>
-          <a href="/rally-point-3/">Play Rally Point 3</a>
-        </div>
-      </section>
     </main>
+
     <Footer />
   </div>
 </MainLayout>
 
 <style>
+  .game-post {
+    width: 100%;
+  }
+
   .game-toolbar {
     width: min(100%, 1100px);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 15px 0;
-    margin: 10px auto 12px;
-    border-bottom: 1px solid var(--line);
+    padding: 15px 18px;
+    margin: 10px auto 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green);
+    border-radius: 9px;
   }
-  .toolbar-heading { flex: 1 1 270px; min-width: 0; }
+
+  .toolbar-heading {
+    width: 100%;
+    min-width: 0;
+  }
+
   .game-breadcrumb {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     color: var(--muted);
     font-size: 11px;
   }
-  .game-breadcrumb a:hover { color: var(--green); }
-  .game-breadcrumb [aria-current="page"] { color: var(--green-soft); }
-  .game-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+  .game-breadcrumb a:hover {
+    color: var(--green);
+  }
+
+  .game-breadcrumb [aria-current="page"] {
+    color: var(--green-soft);
+  }
+
+  .game-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
   .game-title-row h1 {
     margin: 0;
     color: var(--text);
-    font: 700 clamp(21px, 2.5vw, 27px)/1.25 'Space Grotesk', sans-serif;
+    font: 700 clamp(21px, 2.5vw, 27px)/1.25
+      'Space Grotesk', sans-serif;
   }
+
   .player-tag {
     color: var(--green);
     background: #20291a;
@@ -100,46 +142,15 @@ const firstCategoryName = categoryNames[firstCategory] ?? "Games";
     letter-spacing: .1em;
     white-space: nowrap;
   }
-  .open-game {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    color: var(--green);
-    background: var(--panel);
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
+
+  .article-content {
+    width: min(100%, 850px);
+    margin: 22px auto 40px;
   }
-  .open-game:hover { border-color: #536d38; background: #273222; }
-  .related-game-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-    margin: 35px 0 10px;
-    padding: 22px;
-    border: 1px solid #3a4b2d;
-    border-radius: 12px;
-    background: linear-gradient(115deg, #202b1b, #1d2527 75%);
-  }
-  .related-kicker { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-  .related-game-link h2 { margin: 5px 0; color: var(--text); font: 700 20px 'Space Grotesk',sans-serif; }
-  .related-game-link p { margin: 0; color: var(--muted); font-size: 12px; }
-  .related-actions { display:flex; flex-wrap:wrap; gap:9px; }
-  .related-actions a {
-    padding: 10px 13px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--green);
-    background: var(--panel);
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  @media(max-width:700px) {
-    .game-toolbar { align-items:flex-start; flex-direction:column; gap:12px; }
-    .related-game-link { align-items:flex-start; flex-direction:column; }
+
+  @media (max-width: 700px) {
+    .game-toolbar {
+      padding: 13px;
+    }
   }
 </style>
