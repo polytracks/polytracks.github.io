@@ -4,7 +4,6 @@ import MainLayout from "./MainLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import GamePlayer from "../components/GamePlayer.astro";
-import GameInfo from "../components/GameInfo.astro";
 
 const {
   title,
@@ -64,7 +63,7 @@ const firstCategoryName = categoryNames[firstCategory] ?? "Games";
       </section>
 
       <!-- 3. Game Information -->
-      <GameInfo facts={facts} />
+      
 
       <!-- 4. Article Content -->
       <article class="article-content">
