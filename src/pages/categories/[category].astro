@@ -44,7 +44,7 @@ const games = allGames.filter((game) => game.data.categories.includes(category.s
             </a>
           ))}
 
-          {category.slug === "racing-games" && (
+          {["racing-games", "driving-games"].includes(category.slug) && (
             <a class="category-game-card" href="/rally-point-3/">
               <div class="category-game-image">
                 <img
