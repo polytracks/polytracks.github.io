@@ -11,8 +11,8 @@ const {
   gameUrl,
   badge = "ONLINE GAME",
   categories = [],
-  facts = [],
-  gameKey
+  gameKey,
+  canonicalUrl
 } = Astro.props;
 
 const categoryNames = {
@@ -29,7 +29,7 @@ const firstCategoryName = categoryNames[firstCategory] ?? "Games";
 <MainLayout
   title={title}
   description={description}
-  canonical={`https://polytracks.github.io/games/${gameKey}/`}
+  canonical={canonicalUrl ?? `https://polytracks.github.io/games/${gameKey}/`}
 >
   <div class="site-wrap">
     <Header />
@@ -67,8 +67,10 @@ const firstCategoryName = categoryNames[firstCategory] ?? "Games";
 
       <!-- 4. Article Content -->
       <article class="article-content">
-        <slot />
-      </article>
+  <slot />
+</article>
+
+<slot name="after-article" />
 
     </main>
 
