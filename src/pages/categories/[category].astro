@@ -43,6 +43,27 @@ const games = allGames.filter((game) => game.data.categories.includes(category.s
               </div>
             </a>
           ))}
+
+          {category.slug === "racing-games" && (
+            <a class="category-game-card" href="/rally-point-3/">
+              <div class="category-game-image">
+                <img
+                  src="/images/rally-point-3.webp"
+                  alt="Rally Point 3 racing gameplay"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="category-game-copy">
+                <span class="category-game-badge">RALLY RACING</span>
+                <h2>Rally Point 3</h2>
+                <p>Experience challenging tracks and browser-based rally racing.</p>
+                <span class="category-game-link">Play game →</span>
+              </div>
+            </a>
+          )}
+
         </div>
       ) : (
         <div class="category-empty">
